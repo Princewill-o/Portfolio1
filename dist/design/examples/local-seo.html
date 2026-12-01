@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Brightline Electrical | PRWL Design Example</title>
+  <link rel="icon" href="/assets/prwl-design-anime.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="/design/icons.css">
+  <link rel="stylesheet" href="/design/examples/examples.css">
+  <link rel="stylesheet" href="/design/examples/editorial.css">
+  <script src="/design/examples/examples.js" defer></script>
+</head>
+<body class="demo theme-brightline">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="studio-rail"><a href="/design/examples/"><svg class="prwl-glyph" aria-hidden="true" focusable="false"><use href="/design/icons.svg#back"></use></svg> PRWL Design examples</a><span>Example site</span></div>
+  <header class="site-header">
+    <a class="site-logo" href="#content">Brightline Electrical</a>
+    <nav aria-label="Brightline Electrical"><a href="#coverage">Coverage</a><a href="#services">Services</a></nav>
+    <a class="header-action" href="#coverage"><svg class="prwl-glyph" aria-hidden="true" focusable="false"><use href="/design/icons.svg#pin"></use></svg> Check an area</a>
+  </header>
+  <main id="content">
+    <section class="brightline-hero" aria-labelledby="brightline-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><svg class="prwl-glyph editorial-icon" aria-hidden="true" focusable="false"><use href="/design/icons.svg#bolt"></use></svg>East London service example</p>
+        <h1 id="brightline-title">Your local<br><em>electrician.</em></h1>
+        <p>Find an electrical service, then check if it covers your neighbourhood.</p>
+        <a class="secondary" href="#services">See electrical services</a>
+      </div>
+      <div class="map-graphic" role="img" aria-label="Illustration of a service area covering Hackney, London Fields and Stoke Newington">
+        <i></i><i></i><i></i><i></i><i></i>
+        <b class="map-marker marker-one">Hackney</b>
+        <b class="map-marker marker-two">London Fields</b>
+        <b class="map-marker marker-three">Stoke Newington</b>
+      </div>
+      <div class="brightline-check" id="coverage">
+        <div class="brightline-check-description">
+          <svg class="prwl-glyph editorial-icon" aria-hidden="true" focusable="false"><use href="/design/icons.svg#pin"></use></svg>
+          <h2>Check your area</h2>
+          <p>Choose a neighbourhood to try the checker.</p>
+        </div>
+        <form class="sample-form" data-form="area">
+          <label>Neighbourhood
+            <select name="area" required>
+              <option value="">Choose an area</option>
+              <option value="covered">Hackney Central</option>
+              <option value="covered">London Fields</option>
+              <option value="covered">Stoke Newington</option>
+              <option value="outside">Beyond East London</option>
+            </select>
+          </label>
+          <button class="primary" type="submit" disabled>Check sample coverage</button>
+          <p class="sample-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+    <section class="band local-services brightline-services" id="services">
+      <header class="split-heading">
+        <h2>How we can help</h2>
+        <p>See what the service covers before getting in touch.</p>
+      </header>
+      <div class="local-list">
+          <article><svg class="prwl-glyph editorial-icon" aria-hidden="true" focusable="false"><use href="/design/icons.svg#bolt"></use></svg><h3>Repairs &amp; fault finding</h3><p>Find help for problems such as a circuit that keeps tripping or damaged sockets.</p></article>
+          <article><svg class="prwl-glyph editorial-icon" aria-hidden="true" focusable="false"><use href="/design/icons.svg#bolt"></use></svg><h3>Lighting &amp; installations</h3><p>Find out what goes into a new light fitting or a change to your existing setup.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer class="page-footer"><a href="/design/#local-seo"><svg class="prwl-glyph" aria-hidden="true" focusable="false"><use href="/design/icons.svg#back"></use></svg> View this PRWL service</a><a href="accessibility.html">Next example <svg class="prwl-glyph" aria-hidden="true" focusable="false"><use href="/design/icons.svg#chevron"></use></svg><strong>Clearpath</strong></a></footer>
+</body>
+</html>

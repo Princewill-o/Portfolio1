@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Clearpath | PRWL Design Example</title>
+  <link rel="icon" href="/assets/prwl-design-anime.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="/design/examples/examples.css">
+  <link rel="stylesheet" href="/design/examples/systems.css">
+  <script src="/design/examples/examples.js" defer></script>
+  <link rel="stylesheet" href="/design/icons.css">
+</head>
+<body class="demo theme-clearpath">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="studio-rail"><a href="/design/examples/"><svg class="prwl-glyph" aria-hidden="true" focusable="false"><use href="/design/icons.svg#back"></use></svg> PRWL Design examples</a><span>Example site</span></div>
+  <header class="site-header">
+    <a class="site-logo" href="#content">Clearpath</a>
+    <nav aria-label="Clearpath"><a href="#audit">Audit example</a><a href="#reading">Report notes</a></nav>
+    <a class="header-action" href="#audit"><svg class="prwl-glyph" aria-hidden="true" focusable="false"><use href="/design/icons.svg#access"></use></svg> Try the walkthrough</a>
+  </header>
+  <main id="content">
+    <section class="clear-report" id="audit" aria-labelledby="clear-title">
+      <header class="clear-head">
+        <p class="eyebrow">Sample audit / Homepage</p>
+        <h1 id="clear-title">Where people<br>get <em>stuck.</em></h1>
+        <p>See what loads first. Then try the difference a stronger keyboard focus ring can make.</p>
+      </header>
+      <div class="clear-tabs" aria-label="Audit areas">
+        <div><span class="system-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2"/></svg></span><strong>Performance</strong><small>Resource timing</small></div>
+        <div><span class="system-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9z"/></svg></span><strong>Accessibility</strong><small>Keyboard walkthrough</small></div>
+      </div>
+      <div class="audit-grid">
+        <article>
+          <h2>What loads when</h2>
+          <dl class="load-chart">
+            <div><dt>HTML</dt><dd><i style="--start:0%;--length:22%"></i></dd></div>
+            <div><dt>CSS</dt><dd><i style="--start:12%;--length:36%"></i></dd></div>
+            <div><dt>Images</dt><dd><i style="--start:27%;--length:65%"></i></dd></div>
+          </dl>
+          <p>Example timings for a single page.</p>
+        </article>
+        <article data-focus-panel>
+          <h2>Can you see the focus?</h2>
+          <p>Turn on the stronger ring, then press Tab to reach the button.</p>
+          <label class="toggle-row"><input type="checkbox" data-focus-toggle disabled> Increase focus outline</label>
+          <button type="button" class="secondary sample-focus" data-sample-action="focus" disabled>Sample checkout button</button>
+          <p class="sample-status" role="status"></p>
+        </article>
+      </div>
+    </section>
+    <section class="band simple-end clear-note" id="reading">
+      <h2>Start where people need to act.</h2>
+      <p>Review the busiest forms and pages before deciding what to fix first.</p>
+      <a class="primary" href="/design/#accessibility">Discuss an audit</a>
+    </section>
+  </main>
+  <footer class="page-footer"><a href="/design/#accessibility"><svg class="prwl-glyph" aria-hidden="true" focusable="false"><use href="/design/icons.svg#back"></use></svg> View this PRWL service</a><a href="analytics.html">Next example <svg class="prwl-glyph" aria-hidden="true" focusable="false"><use href="/design/icons.svg#chevron"></use></svg><strong>Signalroom</strong></a></footer>
+</body>
+</html>

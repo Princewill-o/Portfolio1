@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Patchday | PRWL Design Example</title>
+  <link rel="icon" href="/assets/prwl-design-anime.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="/design/examples/examples.css">
+  <link rel="stylesheet" href="/design/examples/systems.css">
+  <script src="/design/examples/examples.js" defer></script>
+  <link rel="stylesheet" href="/design/icons.css">
+</head>
+<body class="demo theme-patch">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="studio-rail"><a href="/design/examples/"><svg class="prwl-glyph" aria-hidden="true" focusable="false"><use href="/design/icons.svg#back"></use></svg> PRWL Design examples</a><span>Example site</span></div>
+  <header class="site-header">
+    <a class="site-logo" href="#content">Patchday</a>
+    <nav aria-label="Patchday"><a href="#releases">Release log</a><a href="#support">Support</a></nav>
+    <a class="header-action" href="#releases"><svg class="prwl-glyph" aria-hidden="true" focusable="false"><use href="/design/icons.svg#stack"></use></svg> Check sample status</a>
+  </header>
+  <main id="content">
+    <section class="patch-page" aria-labelledby="patch-title">
+      <header class="patch-intro">
+        <p class="eyebrow">Patchday / Example environment</p>
+        <h1 id="patch-title">What’s live<br><em>right now.</em></h1>
+        <div class="patch-health"><span aria-hidden="true"></span> Sample site available</div>
+        <p>See the release in production, when it changed and where the restore point is.</p>
+        <a class="primary" href="#releases">Inspect releases</a>
+      </header>
+      <section class="patch-console" id="releases" aria-labelledby="patch-log">
+        <div class="patch-console-top"><span class="system-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 9h16m-12 4h4m-4 3h7"/></svg></span><div><p class="eyebrow">Production</p><h2 id="patch-log">Release log</h2></div></div>
+        <ol class="patch-log">
+          <li><div><strong>Homepage content update</strong><small>Latest release</small></div><b>Published</b></li>
+          <li><div><strong>Restore point created</strong><small>Before the update</small></div><b>Saved</b></li>
+          <li><div><strong>Domain configuration</strong><small>Setup check</small></div><b>Verified</b></li>
+        </ol>
+        <button class="primary" type="button" data-sample-action="status" disabled>Run sample status check</button>
+        <p class="sample-status" role="status"></p>
+      </section>
+    </section>
+    <section class="band simple-end patch-note" id="support">
+      <h2>Care after launch.</h2>
+      <p>A maintenance plan can cover content updates and keep a record of what changed.</p>
+      <a class="primary" href="/design/#site-care">Discuss website support</a>
+    </section>
+  </main>
+  <footer class="page-footer"><a href="/design/#site-care"><svg class="prwl-glyph" aria-hidden="true" focusable="false"><use href="/design/icons.svg#back"></use></svg> View this PRWL service</a><a href="automation.html">Next example <svg class="prwl-glyph" aria-hidden="true" focusable="false"><use href="/design/icons.svg#chevron"></use></svg><strong>Switchyard</strong></a></footer>
+</body>
+</html>

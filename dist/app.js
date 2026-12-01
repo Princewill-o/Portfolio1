@@ -3,7 +3,7 @@ const profile = { name: 'Princewill Okube', linkedin: 'https://www.linkedin.com/
 const socials = [
  {name:'Instagram',handle:'@princewilllo',url:'https://www.instagram.com/princewilllo/',icon:'instagram',detail:'The person behind the projects.',colour:'rose'},
  {name:'YouTube',handle:'@princewillcodes',url:'https://www.youtube.com/@princewillcodes',icon:'youtube',detail:'Ideas, experiments and the story of the build.',colour:'red'},
- {name:'TikTok',handle:'@princewillcodes',url:'https://www.tiktok.com/@princewillcodes',icon:'tiktok',detail:'A little creative chaos, in short form.',colour:'mint'},
+ {name:'TikTok',displayName:'PRWL Design on TikTok',handle:'@princewillcodes',url:'https://www.tiktok.com/@princewillcodes',icon:'tiktok',detail:'A little creative chaos, in short form.',colour:'mint'},
  {name:'GitHub',handle:'princewill-o',url:'https://github.com/princewill-o',icon:'github',detail:'Go behind the interface. Explore the code.',colour:'ink'},
  {name:'LinkedIn',handle:'Princewill Okube',url:profile.linkedin,icon:'linkedin',detail:'Projects, opportunities and conversations.',colour:'sky'}
 ];
@@ -18,7 +18,7 @@ const external = (url,text,cls='') => `<a href="${url}" target="_blank" rel="noo
 const views = {
  socials:{title:'find me elsewhere',status:'5 places to connect',keywords:'social media instagram youtube tiktok github linkedin princewilllo princewillcodes princewill-o content follow',render:()=>`
   <p class="kicker">SAME CURIOSITY / DIFFERENT CORNERS OF THE INTERNET</p><h2>The build.<br><em>The bits in between.</em></h2><p class="intro">Follow the projects, watch the experiments, explore the code or just come and say hello.</p>
-  <div class="social-hub">${socials.map(s=>`<a class="social-card ${s.colour}" href="${s.url}" target="_blank" rel="noopener noreferrer"><span class="social-card-icon">${socialIcon(s)}</span><span class="social-card-text"><strong>${s.name}</strong><span>${s.handle}</span><small>${s.detail}</small></span><span class="social-card-arrow">↗</span></a>`).join('')}</div>
+  <div class="social-hub">${socials.map(s=>`<a class="social-card ${s.colour}" href="${s.url}" target="_blank" rel="noopener noreferrer"><span class="social-card-icon">${socialIcon(s)}</span><span class="social-card-text"><strong>${s.displayName??s.name}</strong><span>${s.handle}</span><small>${s.detail}</small></span><span class="social-card-arrow">↗</span></a>`).join('')}</div>
   <div class="social-signoff"><svg><use href="#i-spark"/></svg><span>Different tabs. Same Princewill.</span></div>`},
  about:{title:'a little about me',status:'A person, a purpose, a few too many ideas.',keywords:'about princewill okube bio london creator developer education computer science AI queen mary',render:()=>`
   <img class="about-portrait" src="assets/princewill-linkedin.jpg" alt="Princewill Okube’s LinkedIn profile portrait"><p class="kicker">THE PERSON BEHIND THE PIXELS</p><h2>Hello, I’m Princewill.<br><em>I make ideas happen.</em></h2>

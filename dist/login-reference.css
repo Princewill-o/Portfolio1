@@ -45,3 +45,57 @@
 #login .password-box input[aria-invalid="true"]{border-color:#ffbccf;box-shadow:0 0 0 1px #ffbccf55}
 
 #login .public-profile-link{color:#eeeaff;font-size:11px;margin:-13px 0 23px;text-underline-offset:4px;padding:6px 10px}.no-script-profile{position:fixed;z-index:10000;inset:auto 0 0;background:#f5f4ed;color:#253b3d;padding:14px;text-align:center}
+
+#login .login-profiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(10px, 5vw, 64px);
+  width: min(93%, 490px);
+  margin: auto 0;
+}
+#login .login-profiles .login-profile { margin: 0; }
+#login .password-box { max-width: 100%; }
+#login #play-password { width: min(100%, 190px); }
+#login .design-login {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 20px;
+}
+#login .design-profile img.avatar {
+  display: block;
+  object-fit: cover;
+  border-color: #ddd3ff88;
+  box-shadow: 0 10px 24px #100d23a0;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+#login .design-login:hover img,
+#login .design-login:focus-visible img {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 34px #b4a8ff60;
+}
+#login .design-login:focus-visible { outline: 2px solid #a6d6ff; outline-offset: 5px; }
+#login .design-login-action {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 7px;
+  padding: 8px 12px;
+  border: 1px solid #b0d8ff6b;
+  border-radius: 30px;
+  color: #e4f3ff;
+  background: #251c3bbd;
+  font-size: 12px;
+}
+@media (max-width: 440px) {
+  #login .login-profiles h2 { font-size: 17px; }
+  #login .login-hint { display: inline-block; max-width: 130px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #login .design-profile img.avatar { transition: none; }
+  #login .design-login:hover img,
+  #login .design-login:focus-visible img { transform: none; }
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Signalroom | PRWL Design Example</title>
+  <link rel="icon" href="/assets/prwl-design-anime.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="/design/examples/examples.css">
+  <link rel="stylesheet" href="/design/examples/systems.css">
+  <script src="/design/examples/examples.js" defer></script>
+  <link rel="stylesheet" href="/design/icons.css">
+</head>
+<body class="demo theme-signals">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="studio-rail"><a href="/design/examples/"><svg class="prwl-glyph" aria-hidden="true" focusable="false"><use href="/design/icons.svg#back"></use></svg> PRWL Design examples</a><span>Example site</span></div>
+  <header class="site-header">
+    <a class="site-logo" href="#content">Signalroom</a>
+    <nav aria-label="Signalroom"><a href="#report">Report</a><a href="#sources">Traffic sources</a></nav>
+    <a class="header-action" href="#report"><svg class="prwl-glyph" aria-hidden="true" focusable="false"><use href="/design/icons.svg#chart"></use></svg> Try the report</a>
+  </header>
+  <main id="content">
+    <section class="signal-board" id="report" data-report aria-labelledby="signal-title">
+      <header class="signal-board-title">
+        <div><p class="eyebrow">Campaign overview / Sample data</p><h1 id="signal-title">The enquiry report.</h1></div>
+        <label>Reporting period <select data-report-range disabled><option value="30">Last 30 days</option><option value="7">Last 7 days</option></select></label>
+      </header>
+      <div class="signal-body">
+        <article class="signal-trend">
+          <header><div><p class="eyebrow">Website enquiries</p><b data-report-total>164</b></div><span class="system-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 18h14M7 15v-4m5 4V6m5 9V9"/></svg></span></header>
+          <div class="signal-bars" aria-hidden="true" data-report-bars><i style="--bar:26%"></i><i style="--bar:35%"></i><i style="--bar:32%"></i><i style="--bar:48%"></i><i style="--bar:59%"></i><i style="--bar:55%"></i><i style="--bar:68%"></i><i style="--bar:81%"></i><i style="--bar:70%"></i><i style="--bar:89%"></i></div>
+          <div class="signal-axis" aria-hidden="true"><span>Start of period</span><span>End of period</span></div>
+        </article>
+        <article class="signal-rank" id="sources">
+          <header><span class="system-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7h10M9 12h10M9 17h10M5 7h.01M5 12h.01M5 17h.01"/></svg></span><div><h2>Traffic sources</h2><p>Enquiries by channel</p></div></header>
+          <dl>
+            <div><dt>Search</dt><dd data-source-value>72</dd></div>
+            <div><dt>Campaigns</dt><dd data-source-value>50</dd></div>
+            <div><dt>Direct visits</dt><dd data-source-value>27</dd></div>
+            <div><dt>Referrals</dt><dd data-source-value>15</dd></div>
+          </dl>
+        </article>
+      </div>
+      <p class="sample-status" role="status"></p>
+    </section>
+  </main>
+  <footer class="page-footer"><a href="/design/#analytics"><svg class="prwl-glyph" aria-hidden="true" focusable="false"><use href="/design/icons.svg#back"></use></svg> View this PRWL service</a><a href="site-care.html">Next example <svg class="prwl-glyph" aria-hidden="true" focusable="false"><use href="/design/icons.svg#chevron"></use></svg><strong>Patchday</strong></a></footer>
+</body>
+</html>

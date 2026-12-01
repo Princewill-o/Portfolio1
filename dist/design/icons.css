@@ -1,0 +1,31 @@
+.prwl-glyph {
+  display: inline-block;
+  width: 1.08em;
+  height: 1.08em;
+  flex: none;
+  vertical-align: -.12em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.prwl-glyph use { pointer-events: none; }
+.prwl-glyph.is-play { fill: currentColor; stroke-width: 1.35; }
+.prwl-mark {
+  display: inline-grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  flex: none;
+  border-radius: 10px;
+  background: var(--mark-bg, #ffffff14);
+  color: var(--mark-ink, currentColor);
+  font-size: 20px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .prwl-glyph, .prwl-mark { transition: transform 240ms cubic-bezier(.22,.85,.25,1.35); }
+  :is(a,button):is(:hover,:focus-visible) > .prwl-glyph.is-play { transform: scale(1.15); }
+  :is(a,button):is(:hover,:focus-visible) > .prwl-mark { transform: scale(1.06); }
+  :is(a,button):active > :is(.prwl-mark,.prwl-glyph) { transform: scale(.92); }
+}

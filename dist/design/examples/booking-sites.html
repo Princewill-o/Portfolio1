@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Reform House | PRWL Design Example</title>
+  <link rel="icon" href="/assets/prwl-design-anime.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="/design/examples/examples.css">
+  <link rel="stylesheet" href="/design/examples/people.css">
+  <script src="/design/examples/examples.js" defer></script>
+  <link rel="stylesheet" href="/design/icons.css">
+</head>
+<body class="demo theme-reform">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="studio-rail"><a href="/design/examples/"><svg class="prwl-glyph" aria-hidden="true" focusable="false"><use href="/design/icons.svg#back"></use></svg> PRWL Design examples</a><span>Example site</span></div>
+  <header class="site-header">
+    <a class="site-logo" href="#content">Reform House</a>
+    <nav aria-label="Reform House"><a href="#studio">The studio</a><a href="#classes">Timetable</a></nav>
+    <a class="header-action" href="#classes"><svg class="prwl-glyph" aria-hidden="true" focusable="false"><use href="/design/icons.svg#calendar"></use></svg> Book a class</a>
+  </header>
+  <main id="content">
+      <section class="reform-hero" id="studio">
+        <div class="hero-copy reform-heading">
+          <p class="eyebrow">London Fields / Reformer Pilates</p>
+          <h1>Move well.<br><em>Start here.</em></h1>
+          <p>Work through each movement at your own pace, with an instructor close by.</p>
+          <a class="primary" href="#classes"><span class="people-mark mark-calendar" aria-hidden="true"></span> Book a class</a>
+        </div>
+        <figure class="reform-photo"><img src="art/bookings.webp" alt="A sunlit Pilates reformer in a pale green studio." width="1360" height="906" fetchpriority="high"></figure>
+        <aside class="reform-next" aria-labelledby="reform-next-title">
+          <div class="reform-next-head"><span class="people-mark mark-clock" aria-hidden="true"></span><div><h2 id="reform-next-title">Studio timetable</h2><p>Wednesday, 12 May</p></div></div>
+          <dl><div><dt>Reformer Basics</dt><dd>09:00</dd></div><div><dt>Slow &amp; Strong</dt><dd>12:15</dd></div></dl>
+          <a href="#classes">See all classes</a>
+        </aside>
+      </section>
+      <section class="band demo-form-section reform-schedule" id="classes">
+        <div><p class="eyebrow">Sample timetable</p><h2>Find your next class.</h2><p>Preview how a visitor can choose a session and see their booking details.</p></div>
+        <form class="sample-form" data-form="booking">
+          <fieldset class="choices"><legend>Wednesday, 12 May</legend>
+            <label><input type="radio" name="slot" value="09:00 · Reformer Basics" required><span><b>Reformer Basics</b><small>45 min · Intro</small></span><strong>09:00</strong></label>
+            <label><input type="radio" name="slot" value="12:15 · Slow &amp; Strong"><span><b>Slow &amp; Strong</b><small>50 min · All levels</small></span><strong>12:15</strong></label>
+            <label><input type="radio" name="slot" value="18:30 · Reformer Flow"><span><b>Reformer Flow</b><small>45 min · Intermediate</small></span><strong>18:30</strong></label>
+          </fieldset>
+          <button class="primary" type="submit" disabled>Preview booking</button>
+          <p class="sample-status" role="status"></p>
+        </form>
+      </section>
+  </main>
+  <footer class="page-footer"><a href="/design/#booking-sites"><svg class="prwl-glyph" aria-hidden="true" focusable="false"><use href="/design/icons.svg#back"></use></svg> View this PRWL service</a><a href="landing-pages.html">Next example <svg class="prwl-glyph" aria-hidden="true" focusable="false"><use href="/design/icons.svg#chevron"></use></svg><strong>After Dark Run Club</strong></a></footer>
+</body>
+</html>
