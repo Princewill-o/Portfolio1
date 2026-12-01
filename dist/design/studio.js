@@ -178,27 +178,3 @@ if (typeof conceptDialog.showModal === 'function') {
     if (outside) conceptDialog.close();
   });
 }
-
-async function loadStudioPayment() {
-  const link = document.querySelector('#studio-payment-link');
-  const status = document.querySelector('#studio-payment-status');
-  try {
-    const response = await fetch('/api/studio-payment');
-    if (!response.ok) return;
-    const payment = await response.json();
-    if (!payment.available || !payment.url) return;
-
-    link.href = payment.url;
-    if (payment.testMode) {
-      link.textContent = 'Open Stripe test checkout';
-      status.textContent = 'This checkout is in test mode. No money will move.';
-    } else {
-      status.textContent = 'Open Stripe Checkout to pay for your website.';
-    }
-    link.hidden = false;
-  } catch {
-    // Keep the quote instructions when checkout is unavailable.
-  }
-}
-
-loadStudioPayment();
