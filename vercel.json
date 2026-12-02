@@ -18,6 +18,21 @@
   ],
   "redirects": [
     {
+      "source": "/creations",
+      "destination": "https://apps.apple.com/gb/app/creations/id6840187104",
+      "permanent": false
+    },
+    {
+      "source": "/creations/",
+      "destination": "https://apps.apple.com/gb/app/creations/id6840187104",
+      "permanent": false
+    },
+    {
+      "source": "/creations/index.html",
+      "destination": "https://apps.apple.com/gb/app/creations/id6840187104",
+      "permanent": false
+    },
+    {
       "source": "/profile.html",
       "destination": "/",
       "permanent": true

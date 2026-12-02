@@ -12,4 +12,9 @@ const home=readFileSync('dist/index.html','utf8');assert(!home.includes('/profil
 assert(readFileSync('dist/robots.txt','utf8').includes('Sitemap: '+base+'/sitemap.xml'));
 const sitemap=readFileSync('dist/sitemap.xml','utf8');assert.equal((sitemap.match(/<loc>/g)||[]).length,3);assert(sitemap.includes(base+'/creations/'));assert(!sitemap.includes('#'));
 const config=JSON.parse(readFileSync('vercel.json'));assert(config.redirects.some(r=>r.source==='/index.html'&&r.destination==='/'&&r.permanent));
+for (const source of ['/creations', '/creations/', '/creations/index.html']) {
+ const redirect = config.redirects.find(rule => rule.source === source);
+ assert.equal(redirect?.destination, 'https://apps.apple.com/gb/app/creations/id6840187104');
+ assert.equal(redirect?.permanent, false);
+}
 console.log('SEO checks passed: canonical URLs, metadata, JSON-LD, assets, login-only profile flow, sitemap, robots and entry redirect.');
