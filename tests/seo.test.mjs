@@ -1,7 +1,7 @@
 import {readFileSync,existsSync} from 'node:fs';
 import assert from 'node:assert/strict';
 const base='https://www.prwl.co.uk';
-for(const [file,path]of [['index.html','/'],['games.html','/games.html']]){
+for(const [file,path]of [['index.html','/'],['games.html','/games.html'],['creations/index.html','/creations/']]){
  const html=readFileSync('dist/'+file,'utf8');
  assert.equal((html.match(/rel="canonical"/g)||[]).length,1);assert(html.includes('href="'+base+path+'"'));
  assert(html.includes('name="description"'));assert(html.includes('property="og:url"'));assert(html.includes('name="twitter:card"'));assert(!html.includes('noindex'));
@@ -10,6 +10,6 @@ for(const [file,path]of [['index.html','/'],['games.html','/games.html']]){
 }
 const home=readFileSync('dist/index.html','utf8');assert(!home.includes('/profile.html'));assert(!existsSync('dist/profile.html'));assert(home.includes('"@type": "Person"'));assert(home.includes('"sameAs"'));
 assert(readFileSync('dist/robots.txt','utf8').includes('Sitemap: '+base+'/sitemap.xml'));
-const sitemap=readFileSync('dist/sitemap.xml','utf8');assert.equal((sitemap.match(/<loc>/g)||[]).length,2);assert(!sitemap.includes('#'));
+const sitemap=readFileSync('dist/sitemap.xml','utf8');assert.equal((sitemap.match(/<loc>/g)||[]).length,3);assert(sitemap.includes(base+'/creations/'));assert(!sitemap.includes('#'));
 const config=JSON.parse(readFileSync('vercel.json'));assert(config.redirects.some(r=>r.source==='/index.html'&&r.destination==='/'&&r.permanent));
 console.log('SEO checks passed: canonical URLs, metadata, JSON-LD, assets, login-only profile flow, sitemap, robots and entry redirect.');

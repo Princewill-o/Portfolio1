@@ -5,6 +5,9 @@ function requireFile(file) {
 }
 
 const entryFiles = [
+  'dist/creations/index.html',
+  'dist/creations/app-icon.jpg',
+  'dist/creations/app-store-badge.svg',
   'dist/quickinterview.html',
   'dist/quickinterview.css',
   'dist/quickinterview-launcher.css',
