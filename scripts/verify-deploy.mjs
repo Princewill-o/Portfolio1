@@ -36,6 +36,11 @@ const entryFiles = [
   'dist/play/minecraft/index.html',
   'dist/play/super-mario-65/index.html',
   'api/chat/[...path].js',
+  'api/waitlist.js',
+  'dist/get/index.html',
+  'dist/get/get.js',
+  'dist/get/get.css',
+  'dist/get/offers.js',
 ];
 entryFiles.forEach(requireFile);
 
