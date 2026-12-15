@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
-import ai, { validate, delayBand, preview, verifyPaid } from '../api/ai.js';
+import ai, { validate, delayBand } from '../api/ai.js';
 
 const load = (...files) => { const ctx = { window: {}, matchMedia: () => ({ matches: false }) }; vm.createContext(ctx); for (const f of files) vm.runInContext(readFileSync(f, 'utf8'), ctx); return ctx.window; };
 const O = JSON.parse(JSON.stringify(load('dist/orrery/products.js').ORRERY));
@@ -12,7 +12,7 @@ test('every keyword and alias is unique, so each comment word opens exactly one 
   const keys = O.products.flatMap(p => [p.keyword, ...(p.aliases || [])]);
   assert.equal(new Set(keys).size, keys.length);
   for (const w of words) assert.match(w, /^[A-Z0-9-]{2,20}$/);
-  for (const old of ['CV', 'APPLY', 'WEBSITE', 'QUICKTEST', 'REFUND', 'APPEAL', 'CANCEL', 'LESSONS', 'ROOM']) assert(keys.includes(old), `old keyword ${old} still works`);
+  for (const old of ['CV', 'QUICKTEST', 'REFUND', 'APPEAL', 'CANCEL', 'LESSONS', 'ROOM']) assert(keys.includes(old), `old keyword ${old} still works`);
   assert(!O.products.some(p => /chairside/i.test(p.slug + p.name)));
 });
 
@@ -23,18 +23,17 @@ test('privacy and terms pages exist and the footer links to them', () => {
   assert(!/iso\.js|world\.js/.test(html), 'no 3D scene scripts');
 });
 
-test('products that are not built never take money; services always have prices', () => {
+test('Orrery is free tools only: nothing sells, no payment copy anywhere', () => {
   for (const p of O.products) {
+    assert(['tool', 'soon'].includes(p.kind), p.slug);
+    assert(!p.tiers && !p.unlock, `${p.slug} must not sell anything`);
     assert(p.name && p.title && p.h1 && p.line && p.bullets.length === 3 && Array.isArray(p.steps), p.slug);
-    if (p.kind !== 'soon') assert.equal(p.steps.length, 3, p.slug);
+    if (p.kind === 'tool') assert.equal(p.steps.length, 3, p.slug);
     for (const r of p.related || []) assert(O.products.some(x => x.slug === r), `${p.slug} related ${r}`);
-    if (p.kind === 'soon') assert(!p.tiers && !p.unlock, `${p.slug} must not sell anything`);
-    if (p.kind === 'service') for (const t of p.tiers) { assert(t.price > 0); if (t.stripe.link) assert.match(t.stripe.link, /^https:\/\/(buy\.stripe\.com|checkout\.stripe\.com)\//); }
   }
-  const kiln = O.products.find(p => p.slug === 'kiln');
-  const design = readFileSync('dist/design/index.html', 'utf8');
-  for (const t of kiln.tiers.filter(t => !t.per)) assert(design.includes('£' + t.price) || design.includes('&pound;' + t.price), `£${t.price} matches PRWL Design`);
-  assert.deepEqual(O.products.find(p => p.slug === 'murmuration').tiers.map(t => t.price), [15, 30, 55, 75]);
+  assert(!O.products.some(p => /murmuration|kiln|chairside/i.test(p.slug)));
+  for (const f of ['dist/orrery/index.html', 'dist/orrery/app.js', 'dist/orrery/products.js', 'dist/orrery/tools.js'])
+    assert(!/Stripe|Buy now|Subscribe|from £|calendly/i.test(readFileSync(f, 'utf8')), `${f} still mentions payments`);
   for (const r of O.reviews) { assert(r.name && r.quote); assert(!/sample/i.test(r.name + r.quote)); }
 });
 
@@ -63,34 +62,20 @@ test('inputs are validated before any AI call', () => {
   assert(validate('vellum', { text: 'too short' }).error);
   assert(validate('vellum', {}, { mime: 'image/png', data: 'x' }).error, 'vellum only takes PDFs');
   assert(validate('amicus', { story: 'x'.repeat(40) }, { mime: 'application/pdf', data: 'x' }).error, 'amicus only takes photos');
-  assert.ok(preview('a'.repeat(1000)).length < 600);
 });
 
 const res = () => ({ headers: {}, setHeader(k, v) { this.headers[k] = v; }, end(b) { this.body = JSON.parse(b); } });
 const req = body => ({ method: 'POST', headers: { 'x-forwarded-for': '10.0.0.' + Math.floor(Math.random() * 250) }, body });
 const letter = 'Dear Sir or Madam,\n' + 'I am writing to appeal. '.repeat(40);
-const gemini = (out, calls = []) => async (url, opts) => { calls.push(url); if (url.includes('stripe')) return { ok: true, json: async () => ({ payment_status: 'paid', amount_total: 399, created: Date.now() / 1000, client_reference_id: 'amicus' }) };
+const gemini = (out, calls = []) => async (url, opts) => { calls.push(url); 
   return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(out) }] } }] }) }; };
 const story = { tool: 'amicus', input: { type: 'council', story: 'I parked legally after restrictions ended at 6:30pm and was ticketed.' } };
 
 test('AI says "not switched on" honestly when no key is set', async () => { const r = res(); await ai(req(story), r, {}); assert.equal(r.statusCode, 503); });
 
-test('Amicus is free by default; the paid unlock only applies when switched on', async () => {
+test('Amicus returns the full letter, free', async () => {
   const out = { title: 'Appeal', letter, grounds: ['g'], evidence_to_attach: [], next_steps: [], deadline_note: 'd' };
-  let r = res(); await ai(req(story), r, { GEMINI_API_KEY: 'k', STRIPE_SECRET_KEY: 'sk' }, gemini(out)); assert.equal(r.statusCode, 200); assert.equal(r.body.letter, letter);
-  const paid = { GEMINI_API_KEY: 'k', STRIPE_SECRET_KEY: 'sk', AMICUS_PAID: '1' };
-  r = res(); await ai(req(story), r, paid, gemini(out)); assert.equal(r.body.locked, true); assert(!r.body.letter); assert(r.body.preview.length < letter.length);
-  const calls = []; r = res(); await ai(req({ ...story, sessionId: 'cs_test_abc123' }), r, paid, gemini(out, calls)); assert.equal(r.body.letter, letter); assert(calls[0].includes('api.stripe.com/v1/checkout/sessions/cs_test_abc123'));
-  r = res(); await ai(req({ ...story, sessionId: 'not-a-session' }), r, paid, gemini(out)); assert.equal(r.statusCode, 402);
-});
-
-test('Stripe check rejects unpaid, too-cheap or old sessions', async () => {
-  const s = body => async () => ({ ok: true, json: async () => body });
-  const now = Date.now() / 1000;
-  assert.equal(await verifyPaid({ STRIPE_SECRET_KEY: 'k' }, s({ payment_status: 'unpaid', amount_total: 399, created: now }), 'cs_live_a1'), false);
-  assert.equal(await verifyPaid({ STRIPE_SECRET_KEY: 'k' }, s({ payment_status: 'paid', amount_total: 100, created: now }), 'cs_live_a1'), false);
-  assert.equal(await verifyPaid({ STRIPE_SECRET_KEY: 'k' }, s({ payment_status: 'paid', amount_total: 399, created: now - 9 * 86400 }), 'cs_live_a1'), false);
-  assert.equal(await verifyPaid({ STRIPE_SECRET_KEY: 'k' }, s({ payment_status: 'paid', amount_total: 399, created: now }), 'cs_live_a1'), true);
+  const r = res(); await ai(req(story), r, { GEMINI_API_KEY: 'k' }, gemini(out)); assert.equal(r.statusCode, 200); assert.equal(r.body.letter, letter); assert(!r.body.locked);
 });
 
 test('Ferryman and Vellum return structured results; a missing model falls back', async () => {

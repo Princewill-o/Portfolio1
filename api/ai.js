@@ -1,11 +1,8 @@
-// POST /api/ai  { tool: 'amicus'|'ferryman'|'vellum', input: {...}, file?: {mime, data(base64)}, sessionId? }
+// POST /api/ai  { tool: 'amicus'|'ferryman'|'vellum', input: {...}, file?: {mime, data(base64)} }
 // Runs the Orrery AI workflows on Google Gemini and returns structured JSON.
 // Vercel env vars:
 //   GEMINI_API_KEY      required (Google AI Studio). Without it every tool answers 503 honestly.
 //   GEMINI_MODEL        optional, default "gemini-flash-latest" (falls back automatically)
-//   AMICUS_PAID         optional. Set to 1 to put full Amicus letters behind a Stripe payment (off by default: Amicus is free).
-//   STRIPE_SECRET_KEY   needed only with AMICUS_PAID=1. A restricted key with read access to Checkout Sessions is enough.
-//   AMICUS_PRICE_PENCE  optional, default 399. Minimum paid amount that unlocks a letter.
 const hits = new Map();
 const MODELS = env => [...new Set([env.GEMINI_MODEL, 'gemini-flash-latest', 'gemini-2.5-flash'].filter(Boolean))];
 
@@ -98,20 +95,6 @@ export async function callGemini(env, fetcher, tool, input, file) {
   throw lastErr || Error('no model');
 }
 
-export async function verifyPaid(env, fetcher, sessionId) {
-  if (!/^cs_(test|live)_[A-Za-z0-9]+$/.test(sessionId || '')) return false;
-  const r = await fetcher('https://api.stripe.com/v1/checkout/sessions/' + sessionId, { headers: { Authorization: 'Bearer ' + env.STRIPE_SECRET_KEY }, signal: AbortSignal.timeout(10000) });
-  if (!r.ok) return false;
-  const s = await r.json(); const min = Number(env.AMICUS_PRICE_PENCE || 399);
-  const fresh = Date.now() / 1000 - (s.created || 0) < 7 * 86400;
-  return s.payment_status === 'paid' && (s.amount_total || 0) >= min && fresh && (!s.client_reference_id || String(s.client_reference_id).startsWith('amicus'));
-}
-
-export function preview(letter) {
-  const cut = Math.max(160, Math.floor(letter.length * .35)); const i = letter.indexOf('\n', cut);
-  return letter.slice(0, i > 0 && i < cut + 200 ? i : cut).trimEnd();
-}
-
 export default async function handler(req, res, env = process.env, fetcher = fetch) {
   if (req.method !== 'POST') return send(res, 405, { error: 'Use POST.' });
   if (!env.GEMINI_API_KEY) return send(res, 503, { error: 'The AI isn’t switched on yet. Please try again soon.' });
@@ -125,15 +108,11 @@ export default async function handler(req, res, env = process.env, fetcher = fet
   const tool = String(data.tool || ''); if (!TOOLS[tool]) return send(res, 400, { error: 'Unknown tool.' });
   const v = validate(tool, data.input || {}, data.file); if (v.error) return send(res, 400, { error: v.error });
 
-  let paid = false, beta = false;
-  if (tool === 'amicus') { if (env.AMICUS_PAID !== '1' || !env.STRIPE_SECRET_KEY) beta = true; else if (data.sessionId) { try { paid = await verifyPaid(env, fetcher, data.sessionId); } catch { paid = false; } if (!paid) return send(res, 402, { error: 'We couldn’t confirm that payment. If you were charged, DM @princewilllo with your receipt.' }); } }
-
   try {
     const out = await callGemini(env, fetcher, tool, v.input, data.file);
     if (tool === 'ferryman') { out.delay_minutes = Number(v.input.delay); out.band = delayBand(out.delay_minutes); }
     if (tool === 'vellum') out.score = Math.max(0, Math.min(100, Math.round(out.score || 0)));
-    if (tool === 'amicus' && !paid && !beta) return send(res, 200, { locked: true, title: out.title, preview: preview(out.letter || ''), grounds: out.grounds, deadline_note: out.deadline_note });
-    return send(res, 200, { ...out, beta });
+    return send(res, 200, out);
   } catch (e) {
     if (e.status === 429) return send(res, 429, { error: 'The AI is busy right now. Please try again in a minute.' });
     return send(res, 502, { error: 'Something went wrong writing that. Please try again.' });

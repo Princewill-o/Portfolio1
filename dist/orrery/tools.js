@@ -40,16 +40,6 @@
     const saved = store.get('amicus'); if (saved) { form.story.value = saved.story || ''; ['ref', 'date', 'location', 'contravention'].forEach(k => form[k].value = saved[k] || ''); form.querySelectorAll('[name=type]').forEach(r => r.checked = r.value === (saved.type || 'unsure')); form.querySelectorAll('[name=reasons]').forEach(c => c.checked = (saved.reasons || []).includes(c.value)); }
     const collect = () => ({ type: form.type.value, story: form.story.value.trim(), ref: form.ref.value.trim(), date: form.date.value, location: form.location.value.trim(), contravention: form.contravention.value.trim(), reasons: [...form.querySelectorAll('[name=reasons]:checked')].map(c => c.value) });
     const show = d => {
-      if (d.locked) {
-        const link = p.unlock?.stripe?.link || '';
-        out.innerHTML = `<article class="result"><p class="eyebrow">Preview</p><h3>${esc(d.title || 'Your appeal')}</h3>
-          <div class="letter locked"><pre>${esc(d.preview)}</pre><div class="fade"></div></div>
-          <p><strong>Grounds Amicus used:</strong></p>${list(d.grounds)}
-          <div class="unlock">${link ? `<a class="btn btn-wide" href="${esc(link + (link.includes('?') ? '&' : '?') + 'client_reference_id=amicus')}">Unlock the full letter · £${p.unlock.price.toFixed(2)}</a>` : `<a class="btn btn-wide" href="${esc(O.bookUrl)}" target="_blank" rel="noopener noreferrer">Ask for the full letter</a>`}
-          <p class="fine">Secure checkout by Stripe. You’ll come straight back here and the full letter appears, ready to copy or download.</p></div>
-          <p class="fine">${esc(d.deadline_note || '')}</p></article>`;
-        return;
-      }
       out.innerHTML = `<article class="result"><p class="eyebrow">Your appeal is ready</p><h3>${esc(d.title || 'Your appeal letter')}</h3>
         <div class="letter"><pre id="am-letter">${esc(d.letter)}</pre></div>
         <div class="cta-row">${copyBtn('am-letter', 'Copy letter')}<button class="btn btn-sm" type="button" id="am-dl">Download</button></div>
@@ -58,16 +48,15 @@
         <p class="fine">Fill in anything in [square brackets] before you send it.</p></article>`;
       wireCopy(out); out.querySelector('#am-dl').onclick = () => download('appeal-letter.txt', d.letter);
     };
-    const run = async (sessionId) => {
-      const input = sessionId ? store.get('amicus') : collect(); if (!input) return;
-      if (!sessionId && input.story.length < 15) { out.innerHTML = '<p class="msg err" role="alert">Tell Amicus what happened in a sentence or two.</p>'; form.story.focus(); return; }
-      store.set('amicus', input); busy(form, true, sessionId ? 'Unlocking your letter…' : 'Writing your appeal…'); out.innerHTML = '<div class="skeleton"></div>';
-      try { const f = form.photo.files[0]; const file = !sessionId && f ? await shrink(f) : undefined;
-        const d = await callAI({ tool: 'amicus', input, file, sessionId }); show(d); out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const run = async () => {
+      const input = collect();
+      if (input.story.length < 15) { out.innerHTML = '<p class="msg err" role="alert">Tell Amicus what happened in a sentence or two.</p>'; form.story.focus(); return; }
+      store.set('amicus', input); busy(form, true, 'Writing your appeal…'); out.innerHTML = '<div class="skeleton"></div>';
+      try { const f = form.photo.files[0]; const file = f ? await shrink(f) : undefined;
+        const d = await callAI({ tool: 'amicus', input, file }); show(d); out.scrollIntoView({ behavior: 'smooth', block: 'start' });
       } catch (e) { errBox(out, e); } finally { busy(form, false); }
     };
     form.onsubmit = e => { e.preventDefault(); run(); };
-    const sid = new URLSearchParams(location.search).get('session_id'); if (sid) { history.replaceState(null, '', location.pathname + '#start'); run(sid); }
   }
 
   // ── FERRYMAN ──────────────────────────────────────────────────────────────
@@ -128,7 +117,7 @@
           <h4>Fix these first</h4><ol class="fixes">${(d.fixes || []).map(f => `<li><span class="pri ${esc(f.priority)}">${esc(f.priority)}</span><strong>${esc(f.issue)}</strong><p>${esc(f.fix)}</p></li>`).join('')}</ol>
           <h4>Before → after</h4><div class="rewrites">${(d.rewrites || []).map(r => `<div><p class="before">${esc(r.before)}</p><p class="after">${esc(r.after)}</p></div>`).join('')}</div>
           <div class="grid2 res-cols"><div><h4>Already working</h4>${list(d.strengths)}</div><div><h4>How hiring software reads it</h4>${list(d.ats_notes)}</div></div>
-          <p class="callout">Want it done properly? The <strong>CV rewrite + LinkedIn</strong> package below turns all of this into a finished CV.</p></article>`;
+          <p class="callout">Make the changes, then run the review again to see your score go up.</p></article>`;
         out.scrollIntoView({ behavior: 'smooth', block: 'start' });
       } catch (e) { errBox(out, e); } finally { busy(form, false); } };
   }
