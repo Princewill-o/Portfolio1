@@ -10,10 +10,9 @@ That page shows the price, a pay button (or a waitlist), and how it works.
 
 | Keyword | Link to send | What the page does |
 |---|---|---|
-| `WEBSITE` | prwl.co.uk/get/WEBSITE | 3 website packages with pay buttons |
-| `CV` | prwl.co.uk/get/CV | CV review, rewrite + LinkedIn, interview prep |
-| `APPLY` | prwl.co.uk/get/APPLY | Quick Interview packages (£15 / £30 / £55 / £75) |
-| `CHAIRSIDE` | prwl.co.uk/get/CHAIRSIDE | Book a demo (dental and GP practices) |
+| `CV` | prwl.co.uk/get/CV | **Get hired, step 1:** CV review, rewrite + LinkedIn, interview prep |
+| `APPLY` | prwl.co.uk/get/APPLY | **Get hired, step 2:** Quick Interview (£15 / £30 / £55 / £75) |
+| `WEBSITE` | prwl.co.uk/get/WEBSITE | **Get hired, step 3 / Get booked:** websites from £150 / £350 / £650 |
 | `QUICKTEST` | prwl.co.uk/get/QUICKTEST | Waitlist |
 | `REFUND` | prwl.co.uk/get/REFUND | Waitlist |
 | `APPEAL` | prwl.co.uk/get/APPEAL | Waitlist |
@@ -21,15 +20,20 @@ That page shows the price, a pay button (or a waitlist), and how it works.
 | `LESSONS` | prwl.co.uk/get/LESSONS | Waitlist |
 | `ROOM` | prwl.co.uk/get/ROOM | Waitlist |
 | `CREATIONS` | prwl.co.uk/get/CREATIONS | App Store download |
-| — | prwl.co.uk/get | Everything (put this in your bio) |
+| — | prwl.co.uk/get | Everything, plus proof (put this in your bio) |
 
 Keywords aren't case-sensitive in the link, so `/get/quicktest` works too. Any unknown word shows the full list.
 
 **Everything is edited in one file: `dist/get/offers.js`.**
 That covers prices, wording, steps, payment links, and moving an app from `waitlist` to `live` or `download` when it ships.
 
-> ⚠️ **Website and CV prices are DRAFTS** that Claude suggested (£199 / £449 / £699 and £25 / £49 / £35).
-> Change them in `offers.js` before you merge. Quick Interview prices match your existing page.
+> **How it all links:** one promise, *Get hired. Get booked.*, with two paths.
+> **Get hired:** CV → Quick Interview → your own portfolio page (the £150 landing page).
+> **Get booked:** websites for businesses, from the same studio.
+> Every page ends with a "Next step" card that leads into the next service. The Quick apps sit underneath as one family, named after Quick Interview.
+>
+> ⚠️ **CV prices and promises are DRAFTS** that Claude suggested: £25 / £49 / £35, "back within 48 hours", "one round of edits" and "ATS check". Confirm or change them in `offers.js` before you merge.
+> Website prices come from your PRWL Design page (£150 / £350 / £650, "from"), and Quick Interview prices from its own page. The tests fail if these drift apart.
 
 ---
 
@@ -41,6 +45,7 @@ You set this up yourself. Nobody else should type your bank details.
 2. **Link your UK bank account.** In PayPal, open **Wallet → Link a bank** and enter your sort code and account number. PayPal confirms it.
 3. **Create one payment link per package.** In your PayPal Business dashboard, go to **Pay & Get Paid → Create Payment Links and Buttons**. Set the name (e.g. "Business website – Princewill"), a fixed price in **GBP**, and the quantity. Then click **Build it** and copy the link.
    - That's 10 links in total: 3 for website, 3 for CV, 4 for Quick Interview.
+   - Websites are priced **"from"**, so you can make that link the starting price (a deposit) and invoice anything extra after the call. Or leave it empty and website clients book the free call first.
    - Customers can pay by card, Apple Pay or PayPal. They don't need a PayPal account.
 4. **Paste each link into `offers.js`.** Put it in the matching `payUrl: ''`, e.g.
    `{ label: 'One-page site', ..., price: '£199', payUrl: 'https://www.paypal.com/ncp/payment/XXXX' }`
@@ -66,7 +71,7 @@ You set this up yourself. Nobody else should type your bank details.
    - **DM message:** use the text below, with a **button** linking to `https://www.prwl.co.uk/get/WEBSITE`.
 5. Test it from a friend's account before you post.
 
-**Plan note:** ManyChat's free plan is very limited: about 25 contacts a month and 4 live automations. You have 11 keywords. Start free with your top 4 (`WEBSITE`, `CV`, `APPLY`, `QUICKTEST`), then upgrade to **Essential** (roughly $14–17 a month) once videos get traction. Cheaper alternatives with the same feature include InstantDM and LinkDM.
+**Plan note:** ManyChat's free plan is very limited: about 25 contacts a month and 4 live automations. You have 11 keywords. Start free with your top 4 (`CV`, `APPLY`, `WEBSITE`, `QUICKTEST`), then upgrade to **Essential** (roughly $14–17 a month) once videos get traction. Cheaper alternatives with the same feature include InstantDM and LinkDM.
 
 ### DM text to paste
 
@@ -75,7 +80,6 @@ You set this up yourself. Nobody else should type your bank details.
 | WEBSITE | Here you go 👇 Website packages, prices and how it works. Pick one and you can start today. |
 | CV | Here you go 👇 CV review, rewrite or interview prep. Prices and how it works are all on this page. |
 | APPLY | Here's Quick Interview 👇 We apply to jobs for you with a tailored CV for each role. Packages from £15. |
-| CHAIRSIDE | Here's Chairside 👇 The AI front desk for dental and GP practices. Book a 15-min demo on this page. |
 | QUICKTEST | QuickTest is coming soon 🚗 Pop your email in here and you'll get it first. |
 | REFUND | QuickRefund is coming soon 🚆 Join the waitlist here and get early access. |
 | APPEAL | QuickAppeal is coming soon 🅿️ Join the waitlist here and get early access. |
@@ -116,14 +120,34 @@ To turn on emailed sign-ups:
 
 ---
 
-## 6. What to say in videos
+## 6. Reviews (real ones only)
+
+The reviews section stays **hidden until you add a real review**. Never invent one: fake reviews break UK consumer law, and one screenshot from a sceptical follower can sink trust.
+
+**Collecting them.** After each job, send something like:
+> "Hey [name], really glad I could help with your [CV / site / applications]! Would you mind writing 1–2 sentences about how you found the process? I'd love to put it on my site with your first name and role. Totally fine if not."
+
+**Adding one.** Open `dist/get/offers.js`, find `reviews: []`, and add:
+```js
+reviews: [
+  { name: 'Amara O.', role: 'Graduate, Data Analyst', offer: 'CV', rating: 5,
+    quote: 'Their words, copied exactly.', source: 'Instagram DM', date: '2026-12' }
+],
+```
+- `offer` decides which page it shows on (`CV`, `APPLY` or `WEBSITE`). The /get page shows all of them, with an average star rating.
+- Optional: `photo: '/assets/reviews/amara.jpg'`, only with their permission.
+- Keep the screenshot of the original message in case anyone asks.
+
+**Until you have reviews,** the proof is what's real: your photo and credentials, the 15-second PRWL Design reel, and 6 live website concepts (labelled "Concept").
+
+## 7. What to say in videos
 
 - **Instagram:** "Comment **WEBSITE** and I'll send you the prices and how to start."
 - **TikTok:** "DM me **WEBSITE**, or tap the link in my bio."
 - **App teasers:** "It's not out yet. Comment **QUICKTEST** to get it first."
 
-## 7. Adding a new keyword later
+## 8. Adding a new keyword later
 
-Copy any block in `dist/get/offers.js`, change `keyword`, `name`, `line`, `status` and `steps`, then push. The link `prwl.co.uk/get/NEWWORD` works straight away. Then add the matching ManyChat and TikTok reply.
+Copy any block in `dist/get/offers.js`, change `keyword`, `name`, `line`, `path`, `status`, `steps` and `next`, then push. The link `prwl.co.uk/get/NEWWORD` works straight away. Then add the matching ManyChat and TikTok reply.
 
 Run `npm test` before pushing. The tests check for duplicate keywords and make sure apps that aren't built can never take payment.

@@ -30,6 +30,21 @@ test('only live services can take payment; apps that are not built never do', ()
     assert.equal(offers.find(o => o.keyword === k)?.status, 'waitlist', k);
 });
 
+test('every page links to a real next step, and reviews are well-formed', () => {
+  const ctx2 = { window: {} };
+  vm.runInNewContext(readFileSync('dist/get/offers.js', 'utf8'), ctx2);
+  const P = JSON.parse(JSON.stringify(ctx2.window.PRWL));
+  for (const o of offers) if (o.next) assert(offers.some(x => x.keyword === o.next), `${o.keyword} → ${o.next}`);
+  for (const p of P.paths) for (const k of p.steps) assert(offers.some(x => x.keyword === k), k);
+  for (const r of P.reviews) { assert(r.name && r.quote, 'review needs name and quote'); assert(!/sample/i.test(r.quote + r.name), 'sample review left in'); if (r.offer) assert(offers.some(x => x.keyword === r.offer)); }
+  assert(!offers.some(o => o.keyword === 'CHAIRSIDE'));
+});
+
+test('website prices match the PRWL Design pricing page', () => {
+  const design = readFileSync('dist/design/index.html', 'utf8');
+  for (const t of offers.find(o => o.keyword === 'WEBSITE').tiers) assert(design.includes(t.price.replace('£', '£')) || design.includes(t.price), t.price);
+});
+
 test('Quick Interview prices match the Quick Interview page', () => {
   const qi = offers.find(o => o.keyword === 'APPLY');
   assert.deepEqual(qi.tiers.map(t => t.price), ['£15', '£30', '£55', '£75']);
