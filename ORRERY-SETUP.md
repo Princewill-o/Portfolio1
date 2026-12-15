@@ -10,7 +10,7 @@ Everything is edited in **one file: `dist/orrery/products.js`**. That covers nam
 | **Vellum** | /orrery/vellum | VELLUM, CV | Free instant AI CV review → paid human packages | £25 / £49 / £35 (DRAFT) |
 | **Murmuration** | /orrery/murmuration | MURMURATION, APPLY | Job applications done for you | £15 / £30 / £55 / £75 |
 | **Kiln** | /orrery/kiln | KILN, WEBSITE | Websites + monthly site care | from £150 / £350 / £650 + £25/month care (DRAFT) |
-| **Amicus** | /orrery/amicus | AMICUS, APPEAL, PCN | AI parking-appeal letter, free preview → paid unlock | £3.99 per letter (DRAFT) |
+| **Amicus** | /orrery/amicus | AMICUS, APPEAL, PCN | AI parking-appeal letter | Free (optional paid unlock, off by default) |
 | **Ferryman** | /orrery/ferryman | FERRYMAN, REFUND, DELAY | AI Delay Repay claim writer | Free (lead magnet) |
 | **Tocsin** | /orrery/tocsin | TOCSIN, CANCEL | Renewal alarms in your own calendar; nothing leaves the phone | Free |
 | **Kestrel** | /orrery/kestrel | KESTREL, QUICKTEST | Waitlist only (no booking bots, see below) | none |
@@ -38,12 +38,9 @@ Any keyword works as a link: `prwl.co.uk/get/APPEAL` opens Amicus. Old keywords 
    - Vellum ×3, Murmuration ×4, Kiln ×3 (one-off), **Kiln Site care (recurring, monthly)**, **Amicus letter (£3.99)**.
    - **Murmuration links:** add custom fields for *Target roles*, *Locations* and *Salary*, so the brief arrives with the payment.
    - **All service links:** set the confirmation message to "Thanks! Book your kickoff call: <your Calendly link>".
-   - **Amicus link:** under *After payment*, choose **redirect to your website**:
-     `https://www.prwl.co.uk/orrery/amicus?session_id={CHECKOUT_SESSION_ID}`
-     The buyer lands back on Amicus and their full letter appears automatically.
 3. Paste each link into the matching `stripe: { link: '' }` in `products.js`. Buttons switch from "Book a free call" to "Pay & start".
-4. **To unlock paid Amicus letters:** Developers → API keys → **Create restricted key** with *Checkout Sessions: Read* only. Add it in Vercel as `STRIPE_SECRET_KEY`.
-   Without this key, Amicus runs as a **free beta**: full letters, no payment. That's a good way to collect your first reviews.
+4. **Amicus is free.** Which? and Citizens Advice already offer free appeal help, so charging for letters would lose to them. Amicus is there to bring people in.
+   To put letters behind a payment later anyway, set `AMICUS_PAID=1` and `STRIPE_SECRET_KEY` (a restricted key with *Checkout Sessions: Read*) in Vercel, and add an Amicus payment link that redirects to `https://www.prwl.co.uk/orrery/amicus?session_id={CHECKOUT_SESSION_ID}`.
 
 Every link comes from the same Stripe account, so all payments, subscriptions and payouts land in one place.
 
@@ -61,7 +58,6 @@ Add `RESEND_API_KEY`, `WAITLIST_TO_EMAIL` and `WAITLIST_FROM_EMAIL` in Vercel. U
 ## 6. Confirm before going live (DRAFTS)
 - Vellum £25 / £49 / £35 and "within 48 hours"
 - Kiln Site care £25/month
-- Amicus £3.99 per letter
 - All hooks and claims on each page
 
 ## 7. Reviews
@@ -74,4 +70,8 @@ When Orrery earns its keep, add a domain in Vercel (e.g. `orrery.prwl.co.uk` or 
 
 ---
 Run `npm test` before pushing. The tests check keywords, prices, routes, the AI endpoint, the Stripe check, and that unbuilt products can never take money.
-Credits: scroll flight inspired by oso95/scroll-world (MIT). Scene style after lemo-opuscar's *Isometric People Scene* (style notes only; no lemo-opuscar files are used).
+## 9. Before you launch: trust basics
+- **Fill in `contactEmail`** in `products.js`. A real contact address is one of the first things people check.
+- **Review the draft Privacy notice and Terms** (`/orrery/privacy`, `/orrery/terms`). They're written to match how the site actually works, but they aren't legal advice.
+- **ICO data protection fee:** if you handle customers' personal data (CVs, emails), check whether you need to pay the ICO fee at ico.org.uk. Most small businesses do, unless an exemption applies.
+- **Stripe business profile:** make it match what you sell (description, website, and a statement descriptor customers will recognise, e.g. ORRERY). A mismatch causes disputes and account reviews.

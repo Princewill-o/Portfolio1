@@ -3,8 +3,8 @@
 // Vercel env vars:
 //   GEMINI_API_KEY      required (Google AI Studio). Without it every tool answers 503 honestly.
 //   GEMINI_MODEL        optional, default "gemini-flash-latest" (falls back automatically)
-//   STRIPE_SECRET_KEY   optional. A restricted key with read access to Checkout Sessions is enough.
-//                       Without it, Amicus runs as a free beta (full letter, no payment).
+//   AMICUS_PAID         optional. Set to 1 to put full Amicus letters behind a Stripe payment (off by default: Amicus is free).
+//   STRIPE_SECRET_KEY   needed only with AMICUS_PAID=1. A restricted key with read access to Checkout Sessions is enough.
 //   AMICUS_PRICE_PENCE  optional, default 399. Minimum paid amount that unlocks a letter.
 const hits = new Map();
 const MODELS = env => [...new Set([env.GEMINI_MODEL, 'gemini-flash-latest', 'gemini-2.5-flash'].filter(Boolean))];
@@ -126,7 +126,7 @@ export default async function handler(req, res, env = process.env, fetcher = fet
   const v = validate(tool, data.input || {}, data.file); if (v.error) return send(res, 400, { error: v.error });
 
   let paid = false, beta = false;
-  if (tool === 'amicus') { if (!env.STRIPE_SECRET_KEY) beta = true; else if (data.sessionId) { try { paid = await verifyPaid(env, fetcher, data.sessionId); } catch { paid = false; } if (!paid) return send(res, 402, { error: 'We couldn’t confirm that payment. If you were charged, DM @princewilllo with your receipt.' }); } }
+  if (tool === 'amicus') { if (env.AMICUS_PAID !== '1' || !env.STRIPE_SECRET_KEY) beta = true; else if (data.sessionId) { try { paid = await verifyPaid(env, fetcher, data.sessionId); } catch { paid = false; } if (!paid) return send(res, 402, { error: 'We couldn’t confirm that payment. If you were charged, DM @princewilllo with your receipt.' }); } }
 
   try {
     const out = await callGemini(env, fetcher, tool, v.input, data.file);

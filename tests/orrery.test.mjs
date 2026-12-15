@@ -16,13 +16,20 @@ test('every keyword and alias is unique, so each comment word opens exactly one 
   assert(!O.products.some(p => /chairside/i.test(p.slug + p.name)));
 });
 
+test('privacy and terms pages exist and the footer links to them', () => {
+  const html = readFileSync('dist/orrery/index.html', 'utf8'), js = readFileSync('dist/orrery/app.js', 'utf8');
+  assert(html.includes('/orrery/privacy') && html.includes('/orrery/terms'));
+  assert(js.includes("key === 'privacy' || key === 'terms'") && js.includes('Information Commissioner'));
+  assert(!/iso\.js|world\.js/.test(html), 'no 3D scene scripts');
+});
+
 test('products that are not built never take money; services always have prices', () => {
   for (const p of O.products) {
-    assert(p.name && p.tagline && p.hook && p.steps.length && p.points.length === 3, p.slug);
+    assert(p.name && p.title && p.h1 && p.line && p.bullets.length === 3 && Array.isArray(p.steps), p.slug);
+    if (p.kind !== 'soon') assert.equal(p.steps.length, 3, p.slug);
+    for (const r of p.related || []) assert(O.products.some(x => x.slug === r), `${p.slug} related ${r}`);
     if (p.kind === 'soon') assert(!p.tiers && !p.unlock, `${p.slug} must not sell anything`);
     if (p.kind === 'service') for (const t of p.tiers) { assert(t.price > 0); if (t.stripe.link) assert.match(t.stripe.link, /^https:\/\/(buy\.stripe\.com|checkout\.stripe\.com)\//); }
-    if (p.next) assert(O.products.some(x => x.slug === p.next), `${p.slug} → ${p.next}`);
-    assert(O.groups.some(g => g.id === p.group));
   }
   const kiln = O.products.find(p => p.slug === 'kiln');
   const design = readFileSync('dist/design/index.html', 'utf8');
@@ -31,9 +38,8 @@ test('products that are not built never take money; services always have prices'
   for (const r of O.reviews) { assert(r.name && r.quote); assert(!/sample/i.test(r.name + r.quote)); }
 });
 
-test('every scene exists in the drawing kit', () => {
-  const W = load('dist/orrery/iso.js');
-  for (const p of O.products) assert.equal(typeof W.OrreryIso.SCENES[p.scene], 'function', p.scene);
+test('the free tools are free: no paywall in the config', () => {
+  for (const p of O.products.filter(p => p.kind === 'tool')) assert(!p.tiers && !p.unlock, p.slug);
 });
 
 test('Tocsin builds a valid calendar file with alarms', () => {
@@ -69,12 +75,13 @@ const story = { tool: 'amicus', input: { type: 'council', story: 'I parked legal
 
 test('AI says "not switched on" honestly when no key is set', async () => { const r = res(); await ai(req(story), r, {}); assert.equal(r.statusCode, 503); });
 
-test('Amicus: free beta without Stripe, locked preview with Stripe, full letter once paid', async () => {
+test('Amicus is free by default; the paid unlock only applies when switched on', async () => {
   const out = { title: 'Appeal', letter, grounds: ['g'], evidence_to_attach: [], next_steps: [], deadline_note: 'd' };
-  let r = res(); await ai(req(story), r, { GEMINI_API_KEY: 'k' }, gemini(out)); assert.equal(r.statusCode, 200); assert.equal(r.body.beta, true); assert.equal(r.body.letter, letter);
-  r = res(); await ai(req(story), r, { GEMINI_API_KEY: 'k', STRIPE_SECRET_KEY: 'sk' }, gemini(out)); assert.equal(r.body.locked, true); assert(!r.body.letter); assert(r.body.preview.length < letter.length);
-  const calls = []; r = res(); await ai(req({ ...story, sessionId: 'cs_test_abc123' }), r, { GEMINI_API_KEY: 'k', STRIPE_SECRET_KEY: 'sk' }, gemini(out, calls)); assert.equal(r.body.letter, letter); assert(calls[0].includes('api.stripe.com/v1/checkout/sessions/cs_test_abc123'));
-  r = res(); await ai(req({ ...story, sessionId: 'not-a-session' }), r, { GEMINI_API_KEY: 'k', STRIPE_SECRET_KEY: 'sk' }, gemini(out)); assert.equal(r.statusCode, 402);
+  let r = res(); await ai(req(story), r, { GEMINI_API_KEY: 'k', STRIPE_SECRET_KEY: 'sk' }, gemini(out)); assert.equal(r.statusCode, 200); assert.equal(r.body.letter, letter);
+  const paid = { GEMINI_API_KEY: 'k', STRIPE_SECRET_KEY: 'sk', AMICUS_PAID: '1' };
+  r = res(); await ai(req(story), r, paid, gemini(out)); assert.equal(r.body.locked, true); assert(!r.body.letter); assert(r.body.preview.length < letter.length);
+  const calls = []; r = res(); await ai(req({ ...story, sessionId: 'cs_test_abc123' }), r, paid, gemini(out, calls)); assert.equal(r.body.letter, letter); assert(calls[0].includes('api.stripe.com/v1/checkout/sessions/cs_test_abc123'));
+  r = res(); await ai(req({ ...story, sessionId: 'not-a-session' }), r, paid, gemini(out)); assert.equal(r.statusCode, 402);
 });
 
 test('Stripe check rejects unpaid, too-cheap or old sessions', async () => {

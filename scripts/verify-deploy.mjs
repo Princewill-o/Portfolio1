@@ -40,8 +40,6 @@ const entryFiles = [
   'api/ai.js',
   'dist/orrery/index.html',
   'dist/orrery/app.js',
-  'dist/orrery/iso.js',
-  'dist/orrery/world.js',
   'dist/orrery/tools.js',
   'dist/orrery/products.js',
   'dist/orrery/orrery.css',

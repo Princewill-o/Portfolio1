@@ -41,7 +41,7 @@
     const collect = () => ({ type: form.type.value, story: form.story.value.trim(), ref: form.ref.value.trim(), date: form.date.value, location: form.location.value.trim(), contravention: form.contravention.value.trim(), reasons: [...form.querySelectorAll('[name=reasons]:checked')].map(c => c.value) });
     const show = d => {
       if (d.locked) {
-        const link = p.unlock.stripe.link;
+        const link = p.unlock?.stripe?.link || '';
         out.innerHTML = `<article class="result"><p class="eyebrow">Preview</p><h3>${esc(d.title || 'Your appeal')}</h3>
           <div class="letter locked"><pre>${esc(d.preview)}</pre><div class="fade"></div></div>
           <p><strong>Grounds Amicus used:</strong></p>${list(d.grounds)}
@@ -50,7 +50,7 @@
           <p class="fine">${esc(d.deadline_note || '')}</p></article>`;
         return;
       }
-      out.innerHTML = `<article class="result"><p class="eyebrow">${d.beta ? 'Free during beta' : 'Your appeal'}</p><h3>${esc(d.title || 'Your appeal letter')}</h3>
+      out.innerHTML = `<article class="result"><p class="eyebrow">Your appeal is ready</p><h3>${esc(d.title || 'Your appeal letter')}</h3>
         <div class="letter"><pre id="am-letter">${esc(d.letter)}</pre></div>
         <div class="cta-row">${copyBtn('am-letter', 'Copy letter')}<button class="btn btn-sm" type="button" id="am-dl">Download</button></div>
         <div class="grid2 res-cols"><div><h4>Grounds used</h4>${list(d.grounds)}</div><div><h4>Attach this evidence</h4>${list(d.evidence_to_attach)}</div></div>
