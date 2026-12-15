@@ -16,7 +16,7 @@
       ]
     },
     {
-      "source": "/api/waitlist",
+      "source": "/api/(waitlist|ai)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -70,12 +70,25 @@
   ],
   "rewrites": [
     {
+      "source": "/orrery",
+      "destination": "/orrery/index.html"
+    },
+    {
+      "source": "/orrery/:slug([A-Za-z0-9-]+)",
+      "destination": "/orrery/index.html"
+    },
+    {
       "source": "/get",
-      "destination": "/get/index.html"
+      "destination": "/orrery/index.html"
     },
     {
       "source": "/get/:keyword([A-Za-z0-9-]+)",
-      "destination": "/get/index.html"
+      "destination": "/orrery/index.html"
     }
-  ]
+  ],
+  "functions": {
+    "api/ai.js": {
+      "maxDuration": 60
+    }
+  }
 }

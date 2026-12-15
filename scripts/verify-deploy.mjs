@@ -37,10 +37,15 @@ const entryFiles = [
   'dist/play/super-mario-65/index.html',
   'api/chat/[...path].js',
   'api/waitlist.js',
-  'dist/get/index.html',
-  'dist/get/get.js',
-  'dist/get/get.css',
-  'dist/get/offers.js',
+  'api/ai.js',
+  'dist/orrery/index.html',
+  'dist/orrery/app.js',
+  'dist/orrery/iso.js',
+  'dist/orrery/world.js',
+  'dist/orrery/tools.js',
+  'dist/orrery/products.js',
+  'dist/orrery/orrery.css',
+  'dist/orrery/orrery-icon.svg',
 ];
 entryFiles.forEach(requireFile);
 
