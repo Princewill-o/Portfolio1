@@ -114,4 +114,4 @@ The welcome/lock screen has been removed; the desktop opens straight away. PRWL 
 
 `dist/store/` is the services, store and templates page. Edit prices, products, brands and checkout links in `items.js`. An item with `buy` goes straight to checkout; without it the button opens the request form. Every item has its own link, e.g. `/store#fieldwork`.
 
-`dist/brick-world.js` draws the animated desktop wallpaper with an original brick crew and pixel-cube characters. Phones, reduced motion and slow graphics use the stills in `dist/assets/brick-world/`.
+The desktop wallpapers are the supplied office pictures in `dist/assets/office/`: `day` for light mode, `night` for dark mode, with portrait crops for phones.

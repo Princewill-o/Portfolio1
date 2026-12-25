@@ -22,3 +22,7 @@
 @media(min-width:701px){.hand-note{display:none}.desktop-file button[data-open]>small{background:var(--alpine-surface);border-radius:5px;padding:2px 6px;color:var(--alpine-text)!important;text-shadow:none!important}}
 .ios-app-grid [data-ios-app=prwl-design] img,.ios-app-grid [data-ios-app=about] img{border-radius:22%}
 @media(min-width:1001px){.desktop-file.file-achievements{left:71%!important;right:auto!important;top:4%!important}.desktop-file.file-services{left:auto!important;right:2.5%!important}.desktop-heading:before{background:radial-gradient(ellipse at 42% 50%,#f3faffe6,#f0f8ffb8 65%,#f6fbff00 100%)}.dark .desktop-heading:before{background:radial-gradient(ellipse at 42% 50%,#070f2ee0,#070f2eb0 65%,#070f2e00 100%)}}
+/* Show the office pictures in their own colours, and keep labels readable over them. */
+body #desktop:before,body.dark #desktop:before,.alpine-wallpaper:after{background:none!important;backdrop-filter:none!important}
+.ios-app-grid button>span{background:#13294bb8;color:#fff!important;border-radius:7px;padding:1px 7px;text-shadow:none!important}
+@media(min-width:701px){.desktop-foot{text-shadow:0 0 6px var(--alpine-surface),0 0 3px var(--alpine-surface)}.desktop-foot>span:last-child{background:var(--alpine-surface);color:var(--alpine-text);border-radius:8px;padding:3px 10px}}
