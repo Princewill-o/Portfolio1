@@ -3,9 +3,9 @@
 .file-hire>button[data-open]{display:flex;flex-direction:column;align-items:center;gap:7px}
 .file-hire .hire-icon{width:92px;height:92px;border-radius:21px;filter:drop-shadow(0 12px 16px #0005);animation:hire-hop 3.4s ease-in-out infinite}
 .file-hire .file-name{font-size:13px}.file-hire small{font-size:7px;letter-spacing:.6px}
-.click-me{position:absolute;pointer-events:none;display:flex;font:700 31px/1 'Caveat',cursive;color:#fff;white-space:nowrap}
-.click-me b{font-weight:700;background:#c22a12;padding:4px 12px 7px;border-radius:12px}
-.click-me svg{overflow:visible;fill:none;stroke:#c22a12;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff)}
+.click-me{position:absolute;pointer-events:none;display:flex;font:700 31px/1 'Caveat',cursive;color:#13294b;white-space:nowrap}
+.click-me b{font-weight:700;background:#f3e2bd;padding:4px 12px 7px;border-radius:12px}
+.click-me svg{overflow:visible;fill:none;stroke:#f3e2bd;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 1.5px #13294b) drop-shadow(0 0 1.5px #13294b)}
 .click-me-top{right:88px;top:-52px;align-items:flex-start;transform:rotate(-4deg);animation:hire-nudge 1.5s ease-in-out infinite}
 .click-me-top svg{width:56px;height:40px;margin:14px 0 0 3px}
 .click-me-side{left:122px;top:38px;align-items:center;gap:5px;font-size:23px;transform:rotate(3deg);animation:hire-nudge-side 1.5s ease-in-out infinite}
@@ -14,7 +14,7 @@
 @keyframes hire-nudge{50%{translate:7px 6px}}@keyframes hire-nudge-side{50%{translate:-7px 0}}
 @media(max-height:750px){.file-hire .hire-icon{width:74px;height:74px}}
 .ios-app-grid [data-ios-app=hire]{position:relative;z-index:2}
-.ios-app-grid [data-ios-app=hire]:after{content:'click me! ↓';position:absolute;left:50%;top:-25px;translate:-50% 0;background:#c22a12;color:#fff;font:700 19px/1 'Caveat',cursive;padding:3px 9px 5px;border-radius:9px;white-space:nowrap;animation:hire-bob 1.4s ease-in-out infinite}
+.ios-app-grid [data-ios-app=hire]:after{content:'click me! ↓';position:absolute;left:50%;top:-25px;translate:-50% 0;background:#f3e2bd;color:#13294b;font:700 19px/1 'Caveat',cursive;padding:3px 9px 5px;border-radius:9px;white-space:nowrap;animation:hire-bob 1.4s ease-in-out infinite}
 @keyframes hire-bob{50%{transform:translateY(5px)}}
 @media(prefers-reduced-motion:reduce){.file-hire .hire-icon,.click-me,.ios-app-grid [data-ios-app=hire]:after{animation:none}}
 
