@@ -33,7 +33,7 @@ export const made=[
  {name:'Creations',text:'Sermon notes and the Bible in one place. Free on the App Store.',href:'https://apps.apple.com/gb/app/creations/id6840187104',img:'/creations/app-icon.jpg',cta:'Get the app'},
  {name:'IlluminatED',text:'A learning world for UK students, with subject practice and simulated careers.',href:'https://illumed.co.uk',img:'/assets/illumed-logo.webp',cta:'Visit IlluminatED'},
  {name:'QuickInterview',text:'AI-assisted job applications with a real person to talk to.',href:'/quickinterview.html',img:'/assets/quickinterview.svg',cta:'See packages'},
- {name:'Game Studio',text:'Six browser games you can play right now.',href:'/games.html',img:'/assets/ps-app/icon.svg',cta:'Play a game'}
+ {name:'Preces',text:'Prayer walks on a map. Track your route, leave prayer points and pray with friends. Coming soon to iPhone.',href:'/apps/preces/',img:'/apps/preces/app-icon.jpg',cta:'About Preces'}
 ];
 /* Only add names you have worked with and may show. logo is optional: a path to an image. */
 export const brands=[
