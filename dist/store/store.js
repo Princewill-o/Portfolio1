@@ -15,7 +15,7 @@ const all=[...store,...templates,...services];
 document.addEventListener('click',async e=>{
  const a=e.target.closest('[data-ask]'),s=e.target.closest('[data-share]');
  if(a){topic.value=a.dataset.ask;const isT=templates.some(t=>t.id===a.dataset.ask);$('#status').textContent=isT?'I’ll reply with a payment link, then send your template files by email.':'This opens your email app with everything filled in, ready to send.';$('#request').scrollIntoView();$('#form').name.focus({preventScroll:true})}
- if(s){const url=location.origin+'/work-with-me/#'+s.dataset.share,name=all.find(i=>i.id===s.dataset.share).name;try{if(navigator.share&&matchMedia('(pointer:coarse)').matches)await navigator.share({title:name,url});else{await navigator.clipboard.writeText(url);s.textContent='Link copied';setTimeout(()=>s.textContent='Share',1800)}}catch{}}
+ if(s){const url=location.origin+'/store#'+s.dataset.share,name=all.find(i=>i.id===s.dataset.share).name;try{if(navigator.share&&matchMedia('(pointer:coarse)').matches)await navigator.share({title:name,url});else{await navigator.clipboard.writeText(url);s.textContent='Link copied';setTimeout(()=>s.textContent='Share',1800)}}catch{}}
 });
 if(location.hash)requestAnimationFrame(()=>{const el=document.getElementById(location.hash.slice(1));el?.scrollIntoView();el?.classList.add('hit')});
 const form=$('#form');

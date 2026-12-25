@@ -1,7 +1,7 @@
 import {readFileSync,existsSync} from 'node:fs';
 import assert from 'node:assert/strict';
 const base='https://www.prwl.co.uk';
-for(const [file,path]of [['index.html','/'],['games.html','/games.html'],['creations/index.html','/creations/'],['work-with-me/index.html','/work-with-me/']]){
+for(const [file,path]of [['index.html','/'],['games.html','/games.html'],['creations/index.html','/creations/'],['store/index.html','/store']]){
  const html=readFileSync('dist/'+file,'utf8');
  assert.equal((html.match(/rel="canonical"/g)||[]).length,1);assert(html.includes('href="'+base+path+'"'));
  assert(html.includes('name="description"'));assert(html.includes('property="og:url"'));assert(html.includes('name="twitter:card"'));assert(!html.includes('noindex'));

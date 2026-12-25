@@ -1,4 +1,4 @@
-/* Everything on the Work with me page. Edit prices, wording and links here.
+/* Everything on the AI Store page. Edit prices, wording and links here.
    buy: a live checkout link. Leave it out and the button opens the request form with the item filled in. */
 const SITES='https://packzpackz-';
 export const store=[

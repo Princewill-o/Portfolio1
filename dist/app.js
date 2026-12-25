@@ -16,7 +16,7 @@ const sources = {
 };
 const external = (url,text,cls='') => `<a href="${url}" target="_blank" rel="noopener noreferrer" class="${cls}">${text}</a>`;
 const views = {
- hire:{title:'Work with me',status:'Request help, buy a template or visit the store',keywords:'hire store shop buy template price help request website templates planner kit video editing coaching',render:()=>''},
+ hire:{title:'AI Store',status:'Request help, buy a template or visit the store',keywords:'ai store hire work with me shop buy template price help request website templates planner kit video editing coaching',render:()=>''},
  socials:{title:'find me elsewhere',status:'5 places to connect',keywords:'social media instagram youtube tiktok github linkedin princewilllo princewillcodes princewill-o content follow',render:()=>`
   <p class="kicker">SAME CURIOSITY / DIFFERENT CORNERS OF THE INTERNET</p><h2>The build.<br><em>The bits in between.</em></h2><p class="intro">Follow the projects, watch the experiments, explore the code or just come and say hello.</p>
   <div class="social-hub">${socials.map(s=>`<a class="social-card ${s.colour}" href="${s.url}" target="_blank" rel="noopener noreferrer"><span class="social-card-icon">${socialIcon(s)}</span><span class="social-card-text"><strong>${s.displayName??s.name}</strong><span>${s.handle}</span><small>${s.detail}</small></span><span class="social-card-arrow">↗</span></a>`).join('')}</div>
@@ -86,7 +86,7 @@ function animate(element,frames,options){if(reducedMotion.matches||document.body
 function bounceIcon(source){if(!source)return;const icon=source.closest('.dock-icon')||source.querySelector('.folder-wrap,.paper-icon');if(icon)animate(icon,[{transform:'translateY(0) scale(1)'},{transform:'translateY(-18px) scale(.94,1.07)',offset:.28},{transform:'translateY(0) scale(1.09,.94)',offset:.52},{transform:'translateY(-7px) scale(.98,1.02)',offset:.72},{transform:'translateY(0) scale(1)'}],{duration:620,easing:'cubic-bezier(.2,.75,.25,1)'})}
 function setRunning(key){document.querySelectorAll('.dock-icon[data-open]').forEach(b=>{b.classList.toggle('is-running',b.dataset.open===key);b.classList.remove('is-minimised')})}
 function openView(key,topic,source=document.activeElement){
- if(key==='hire'){location.href='/work-with-me/';return;}
+ if(key==='hire'){location.href='/store';return;}
  if(key==='quickinterview'){location.href='quickinterview.html';return;}
  if(key==='messages'&&window.openMessages){window.openMessages();return;}
  if(key==='safari'&&window.openSafari){window.openSafari();return;}

@@ -108,10 +108,10 @@ QuickInterview opens as a standalone application from the desktop icon or mobile
 The supplied Calendly URL is also configured in the portfolio’s existing booking view. Run `node --test tests/quickinterview.test.mjs` for pricing, booking-link and launch-route checks.
 
 
-## Work with me, brick wallpaper and lock screen removal
+## AI Store, brick wallpaper and lock screen removal
 
-The welcome/lock screen has been removed; the desktop opens straight away. PRWL Design is reached from the Apple menu, the phone home screen and the Work with me page.
+The welcome/lock screen has been removed; the desktop opens straight away. PRWL Design is reached from the Apple menu, the phone home screen and the AI Store page.
 
-`dist/work-with-me/` is the services, store and templates page. Edit prices, products, brands and checkout links in `items.js`. An item with `buy` goes straight to checkout; without it the button opens the request form. Every item has its own link, e.g. `/work-with-me/#fieldwork`.
+`dist/store/` is the services, store and templates page. Edit prices, products, brands and checkout links in `items.js`. An item with `buy` goes straight to checkout; without it the button opens the request form. Every item has its own link, e.g. `/store#fieldwork`.
 
 `dist/brick-world.js` draws the animated desktop wallpaper with an original brick crew and pixel-cube characters. Phones, reduced motion and slow graphics use the stills in `dist/assets/brick-world/`.
