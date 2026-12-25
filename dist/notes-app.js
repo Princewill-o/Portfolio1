@@ -3,7 +3,7 @@
  const nodes=[...document.querySelectorAll('.paper-note')],dock=document.querySelector('.dock');if(!nodes.length||!dock)return;
  const KEY='po-note-windows-v1',allowed=new Set(['open','minimised','closed','deleted']);let saved={};
  try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch{}
- const entries=nodes.map((node,i)=>({id:i===0?'services':'credentials',title:i===0?'Services':'Credentials',node,state:{status:'open',rect:null,maximised:false}}));
+ const entries=nodes.map((node,i)=>({id:i===0?'services':'credentials',title:i===0?'Services':'Credentials',node,state:{status:i===0?'closed':'open',rect:null,maximised:false}})); // Services starts in the Notes app; the Work with me app covers it.
  let drag=null;
  const app=document.createElement('button');app.className='dock-icon macos-app dock-notes';app.setAttribute('aria-label','Notes — open or restore desktop notes');app.setAttribute('aria-expanded','false');app.innerHTML='<img class="macos-app-image" src="assets/notes-app.svg" alt="" draggable="false"><small>Notes</small>';dock.insertBefore(app,dock.querySelector('.dock-trash'));if(typeof dockIcons!=='undefined')dockIcons.push(app);
  const menu=document.createElement('section');menu.className='notes-launcher';menu.hidden=true;menu.setAttribute('aria-label','Your desktop notes');menu.innerHTML='<header><strong>Notes</strong><button data-notes-close aria-label="Close notes list">×</button></header><div class="notes-list"></div><button data-notes-restore>Restore all notes & reset layout</button><small>Changes stay in this browser.</small>';document.querySelector('#desktop').append(menu);

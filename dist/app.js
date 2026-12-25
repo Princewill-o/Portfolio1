@@ -16,6 +16,7 @@ const sources = {
 };
 const external = (url,text,cls='') => `<a href="${url}" target="_blank" rel="noopener noreferrer" class="${cls}">${text}</a>`;
 const views = {
+ hire:{title:'Work with me',status:'Request help, buy a template or visit the store',keywords:'hire store shop buy template price help request website templates planner kit video editing coaching',render:()=>''},
  socials:{title:'find me elsewhere',status:'5 places to connect',keywords:'social media instagram youtube tiktok github linkedin princewilllo princewillcodes princewill-o content follow',render:()=>`
   <p class="kicker">SAME CURIOSITY / DIFFERENT CORNERS OF THE INTERNET</p><h2>The build.<br><em>The bits in between.</em></h2><p class="intro">Follow the projects, watch the experiments, explore the code or just come and say hello.</p>
   <div class="social-hub">${socials.map(s=>`<a class="social-card ${s.colour}" href="${s.url}" target="_blank" rel="noopener noreferrer"><span class="social-card-icon">${socialIcon(s)}</span><span class="social-card-text"><strong>${s.displayName??s.name}</strong><span>${s.handle}</span><small>${s.detail}</small></span><span class="social-card-arrow">↗</span></a>`).join('')}</div>
@@ -78,13 +79,14 @@ const views = {
   <form id="brief-form" class="brief-form"><label>Your name or brand<input name="name" placeholder="Who’s saying hello?" required maxlength="100"></label><label>I’m interested in<select id="enquiry-topic" name="topic"><option>Brand collaboration</option><option>Websites & portfolios</option><option>Web apps & prototypes</option><option>CV & LinkedIn support</option><option>Interview & career preparation</option><option>AI & practical learning sessions</option><option>Something else</option></select></label><label>The idea<textarea name="idea" placeholder="A little context, timing and budget (if you have one)…" required maxlength="2500"></textarea></label><button class="btn" type="submit">Copy my enquiry <span>↗</span></button><p id="copy-feedback" class="booking-note" aria-live="polite">Nothing is sent automatically. Copy your brief, then send it on LinkedIn.</p><textarea id="prepared-brief" aria-label="Prepared enquiry message" readonly hidden></textarea></form>
   <div class="contact-links"><button data-open="messages">Open Messages ↗</button>${external(profile.linkedin,'Message me on LinkedIn ↗')}<button data-open="socials">All my socials ↗</button>${external('https://illumed.co.uk','IlluminatED ↗')}${external('https://testifyhub.net','Testify ↗')}</div>`}
 };
-const finder=document.querySelector('#finder'),content=document.querySelector('#window-content'),spotlight=document.querySelector('#spotlight'),login=document.querySelector('#login');
-let currentView='about', previousFocus=null, toastTimer, isUnlocked=false, windowMotion=null, windowClosing=false;
+const finder=document.querySelector('#finder'),content=document.querySelector('#window-content'),spotlight=document.querySelector('#spotlight');
+let currentView='about', previousFocus=null, toastTimer, windowMotion=null, windowClosing=false;
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 function animate(element,frames,options){if(reducedMotion.matches||document.body.classList.contains('reduce-motion'))return null;return element.animate(frames,options)}
 function bounceIcon(source){if(!source)return;const icon=source.closest('.dock-icon')||source.querySelector('.folder-wrap,.paper-icon');if(icon)animate(icon,[{transform:'translateY(0) scale(1)'},{transform:'translateY(-18px) scale(.94,1.07)',offset:.28},{transform:'translateY(0) scale(1.09,.94)',offset:.52},{transform:'translateY(-7px) scale(.98,1.02)',offset:.72},{transform:'translateY(0) scale(1)'}],{duration:620,easing:'cubic-bezier(.2,.75,.25,1)'})}
 function setRunning(key){document.querySelectorAll('.dock-icon[data-open]').forEach(b=>{b.classList.toggle('is-running',b.dataset.open===key);b.classList.remove('is-minimised')})}
 function openView(key,topic,source=document.activeElement){
+ if(key==='hire'){location.href='/work-with-me/';return;}
  if(key==='quickinterview'){location.href='quickinterview.html';return;}
  if(key==='messages'&&window.openMessages){window.openMessages();return;}
  if(key==='safari'&&window.openSafari){window.openSafari();return;}
@@ -116,34 +118,23 @@ function closeFinder(mode='close'){
  windowMotion?.finished.then(()=>{finishClose(mode==='minimise');if(mode==='minimise')notify('Tucked into the dock. Click its icon to bring it back.')}).catch(()=>{});
 }
 document.addEventListener('click',e=>{
- const open=e.target.closest('[data-open]');if(open&&isUnlocked){openView(open.dataset.open,undefined,open);return}
+ const open=e.target.closest('[data-open]');if(open){openView(open.dataset.open,undefined,open);return}
  const enquire=e.target.closest('[data-enquire]');if(enquire)openView('contact',enquire.dataset.enquire,enquire);
 });
 document.querySelector('#window-close').addEventListener('click',()=>closeFinder());
 document.querySelector('#window-minimise').addEventListener('click',()=>closeFinder('minimise'));
 document.querySelector('#window-maximise').addEventListener('click',()=>{windowMotion?.cancel();const before=finder.getBoundingClientRect();finder.classList.toggle('maximised');finder.style.transform='';finder.dataset.dx='0';finder.dataset.dy='0';const after=finder.getBoundingClientRect();animate(finder,[{transform:`translate(${before.left-after.left}px,${before.top-after.top}px) scale(${before.width/after.width},${before.height/after.height})`,transformOrigin:'top left'},{transform:'translate(0,0) scale(1)',transformOrigin:'top left'}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'})});
 finder.addEventListener('cancel',e=>{e.preventDefault();closeFinder()});
-function unlock(){if(isUnlocked)return;window.TahoeTheme?.welcome();isUnlocked=true;login.classList.add('hidden');document.querySelector('#desktop').inert=false;document.querySelector('#play-password').value='';document.querySelector('#desktop').classList.remove('desktop-ready');requestAnimationFrame(()=>document.querySelector('#desktop').classList.add('desktop-ready'));setTimeout(()=>{login.hidden=true;const key=location.hash.slice(1);if(views[key])openView(key);else {document.querySelector('h1').setAttribute('tabindex','-1');document.querySelector('h1').focus({preventScroll:true})}},reducedMotion.matches?0:650)}
-const loginAnswer=document.querySelector('#play-password'),loginError=document.querySelector('#login-error');
-document.querySelector('#login-form').addEventListener('submit',e=>{
- e.preventDefault();
- if(loginAnswer.value.trim()!=='12'){
-  loginAnswer.setAttribute('aria-invalid','true');
-  loginError.textContent='Not quite. Try adding 7 and 5 again.';
-  loginAnswer.focus();loginAnswer.select();return;
- }
- loginError.textContent='';loginAnswer.removeAttribute('aria-invalid');unlock();
-});
-loginAnswer.addEventListener('input',()=>{loginError.textContent='';loginAnswer.removeAttribute('aria-invalid')});
-document.querySelector('#lock-button').addEventListener('click',()=>{isUnlocked=false;loginAnswer.value='';loginError.textContent='';loginAnswer.removeAttribute('aria-invalid');if(finder.open){windowMotion?.cancel();finishClose()}if(spotlight.open)spotlight.close();login.hidden=false;requestAnimationFrame(()=>login.classList.remove('hidden'));document.querySelector('#desktop').inert=true;document.querySelector('#play-password').focus({preventScroll:true});window.scrollTo(0,0)});
-document.querySelector('#desktop').inert=true;
-document.querySelector('#play-password').focus({preventScroll:true});
-function updateTime(){let now=new Date();const time=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'}).format(now);document.querySelector('#lock-time').textContent=time;document.querySelector('#menutime').textContent=new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'Europe/London'}).format(now)+'  '+time;document.querySelector('#lock-date').textContent=new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long',timeZone:'Europe/London'}).format(now);const calendarDay=document.querySelector('#calendar-day');if(calendarDay)calendarDay.textContent=new Intl.DateTimeFormat('en-GB',{day:'numeric',timeZone:'Europe/London'}).format(now)}updateTime();setInterval(updateTime,30000);
+// The desktop opens straight away. Linked windows (e.g. /#services) wait until every script has loaded.
+document.querySelector('#desktop').classList.add('desktop-ready');
+document.addEventListener('DOMContentLoaded',()=>{const key=location.hash.slice(1);if(!['hire','quickinterview','games'].includes(key)&&views[key])openView(key)});
+document.querySelector('[data-appearance-open]').addEventListener('click',e=>window.PortfolioAppearance?.openOptions(e));
+function updateTime(){let now=new Date();const time=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'}).format(now);document.querySelector('#menutime').textContent=new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'Europe/London'}).format(now)+'  '+time;const calendarDay=document.querySelector('#calendar-day');if(calendarDay)calendarDay.textContent=new Intl.DateTimeFormat('en-GB',{day:'numeric',timeZone:'Europe/London'}).format(now)}updateTime();setInterval(updateTime,30000);
 // Appearance is managed by appearance.js (Day, Night and device Auto).
 function notify(message){clearTimeout(toastTimer);const toast=document.querySelector('#toast');toast.replaceChildren();const icon=document.createElement('span');icon.className='toast-icon';icon.textContent='✓';const copy=document.createElement('span');copy.className='toast-copy';const title=document.createElement('strong');title.textContent='Finder';const detail=document.createElement('span');detail.textContent=message;copy.append(title,detail);const dismiss=document.createElement('button');dismiss.className='toast-close';dismiss.setAttribute('aria-label','Dismiss notification');dismiss.textContent='×';dismiss.onclick=()=>toast.classList.remove('show');toast.append(icon,copy,dismiss);toast.classList.add('show');toastTimer=setTimeout(()=>toast.classList.remove('show'),5000)}
 document.addEventListener('submit',async e=>{if(e.target.id!=='brief-form')return;e.preventDefault();const form=e.target,data=new FormData(form),text=`Hi Princewill,\n\nI’m ${data.get('name')}. I’d like to discuss ${data.get('topic').toLowerCase()}.\n\n${data.get('idea')}\n\nLet me know a good time to chat.`;const prepared=document.querySelector('#prepared-brief');prepared.value=text;prepared.hidden=false;try{await navigator.clipboard.writeText(text);document.querySelector('#copy-feedback').textContent='Brief copied. Open LinkedIn below and paste it into your message.';notify('Enquiry copied. You’re ready to say hello.')}catch{document.querySelector('#copy-feedback').textContent='Your brief is ready below. Select and copy it, then send it on LinkedIn.';prepared.focus();prepared.select();}});
 function search(query=''){const q=query.trim().toLowerCase(),matches=Object.entries(views).filter(([key,v])=>(key+' '+v.title+' '+v.keywords).toLowerCase().includes(q));const results=document.querySelector('#search-results');results.replaceChildren();if(!matches.length){const p=document.createElement('p');p.textContent='No matches yet. Try “CV”, “IlluminatED” or “brands”.';results.append(p)}for(const [key,v] of matches){const b=document.createElement('button');b.className='search-result';b.dataset.open=key;const label=document.createElement('span');label.textContent=v.title;const sub=document.createElement('small');sub.textContent=v.status;label.append(sub);const arrow=document.createElement('span');arrow.textContent='↗';b.append(label,arrow);results.append(b)}}
-function openSearch(){if(!isUnlocked)return;document.querySelector('#search-input').value='';search();if(!spotlight.open)spotlight.showModal();document.querySelector('#search-input').focus()}
+function openSearch(){document.querySelector('#search-input').value='';search();if(!spotlight.open)spotlight.showModal();document.querySelector('#search-input').focus()}
 document.querySelector('#spotlight-toggle').addEventListener('click',()=>window.openSafari?.());document.querySelector('#window-search').addEventListener('click',openSearch);document.querySelector('#search-close').addEventListener('click',()=>spotlight.close());document.querySelector('#search-input').addEventListener('input',e=>search(e.target.value));document.querySelector('#search-input').addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();document.querySelector('.search-result')?.focus()}if(e.key==='Enter'){const first=document.querySelector('.search-result');if(first)openView(first.dataset.open)}});
 document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch()}});
 // Desktop windows can be moved by their title bar. Keep enough visible to close them.
@@ -152,7 +143,6 @@ let drag=null;const bar=document.querySelector('.window-bar');bar.addEventListen
 // Personal identity and real, user-supplied social destinations.
 document.querySelector('link[rel="icon"]').href='assets/princewill-linkedin.jpg';
 const wordmark=document.querySelector('.wordmark');wordmark.classList.add('apple-wordmark');wordmark.innerHTML='<img src="assets/macos/apple.svg" alt="">';
-document.querySelector('.avatar').innerHTML='<img src="assets/princewill-linkedin.jpg" alt="Princewill Okube">';
 document.querySelector('.dock-finder>span').outerHTML='<img src="assets/princewill-linkedin.jpg" alt="">';
 const portrait=document.querySelector('.paper-icon');portrait.classList.add('profile-paper');portrait.innerHTML='<img src="assets/princewill-linkedin.jpg" alt=""><small>hello, it’s me.</small>';
 document.querySelector('#desktop-socials').innerHTML=socials.map(s=>`<a href="${s.url}" target="_blank" rel="noopener noreferrer" aria-label="${s.name}" title="${s.name}: ${s.handle}">${socialIcon(s)}</a>`).join('');
