@@ -26,3 +26,12 @@
 body #desktop:before,body.dark #desktop:before,.alpine-wallpaper:after{background:none!important;backdrop-filter:none!important}
 .ios-app-grid button>span{background:#13294bb8;color:#fff!important;border-radius:7px;padding:1px 7px;text-shadow:none!important}
 @media(min-width:701px){.desktop-foot{text-shadow:0 0 6px var(--alpine-surface),0 0 3px var(--alpine-surface)}.desktop-foot>span:last-child{background:var(--alpine-surface);color:var(--alpine-text);border-radius:8px;padding:3px 10px}}
+/* The AI Store icon glows so it stands out from every other icon. */
+.file-hire>button[data-open],.ios-app-grid [data-ios-app=hire]{position:relative;isolation:isolate}
+.file-hire>button[data-open]:before,.ios-app-grid [data-ios-app=hire]:before{content:'';position:absolute;z-index:-1;left:50%;top:46px;width:230px;height:230px;margin:-115px 0 0 -115px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#ffd66bf2 0 26%,#ffb52e99 42%,#ff9d1a40 58%,#ff9d1a00 70%);animation:store-glow 2.4s ease-in-out infinite}
+.ios-app-grid [data-ios-app=hire]:before{top:29px;width:124px;height:124px;margin:-62px 0 0 -62px}
+.file-hire .hire-icon{box-shadow:0 0 0 3px #ffe9b0,0 0 26px 6px #ffc64d}
+.ios-app-grid [data-ios-app=hire] img{border-radius:22%;box-shadow:0 0 0 2px #ffe9b0,0 0 16px 4px #ffc64d}
+@keyframes store-glow{0%,100%{opacity:.6;transform:scale(.9)}50%{opacity:1;transform:scale(1.12)}}
+@media(max-height:750px) and (min-width:701px){.file-hire>button[data-open]:before{top:37px}}
+@media(prefers-reduced-motion:reduce){.file-hire>button[data-open]:before,.ios-app-grid [data-ios-app=hire]:before{animation:none;opacity:.9}}
