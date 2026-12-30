@@ -48,6 +48,7 @@ export const guidance=[
  {id:'talks',name:'Talks and workshops',price:'From £150',text:'AI, building things and getting started, for schools, churches, teams and events.'}
 ];
 export const made=[
+ {name:'PRWL',text:'A detective series in 20 short videos. Every episode is a real build you can read and try.',href:'/prwl/',img:'/prwl/icon.svg',cta:'Watch the series'},
  {name:'Creations',text:'Sermon notes and the Bible in one place. Free on the App Store.',href:'https://apps.apple.com/gb/app/creations/id6840187104',img:'/creations/app-icon.jpg',cta:'Get the app'},
  {name:'IlluminatED',text:'A learning world for UK students, with subject practice and simulated careers.',href:'https://illumed.co.uk',img:'/assets/illumed-logo.webp',cta:'Visit IlluminatED'},
  {name:'QuickInterview',text:'AI-assisted job applications with a real person to talk to.',href:'/quickinterview.html',img:'/assets/quickinterview.svg',cta:'See packages'},
